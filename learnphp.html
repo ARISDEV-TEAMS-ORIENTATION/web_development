@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Formation PHP - De Débutant à Développeur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8892BF 0%, #4F5B93 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .php-logo {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #282c34;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #8892BF;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: #8892BF;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .module {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #8892BF;
+        }
+
+        .module h2 {
+            color: #282c34;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-number {
+            background: #8892BF;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .module h3 {
+            color: #4F5B93;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .module p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'PHP';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 0.8em;
+            color: #8892BF;
+            opacity: 0.7;
+        }
+
+        .keyword {
+            color: #c678dd;
+        }
+
+        .function {
+            color: #61afef;
+        }
+
+        .string {
+            color: #98c379;
+        }
+
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+        .variable {
+            color: #e5c07b;
+        }
+
+        .tag {
+            color: #e06c75;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tips strong {
+            color: #856404;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #721c24;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        ul,
+        ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        table th {
+            background: #8892BF;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            background: linear-gradient(90deg, #8892BF 0%, #4F5B93 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        footer {
+            background: #282c34;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div
+            style="background: #f0f0f0; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-family: sans-serif;">
+            <a href="index.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">                HTML</a> |
+            <!-- <a href="learnhtml.html"
+                        style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">Structure HTML</a> | -->
+            <a href="learncss.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">CSS</a> |
+            <a href="learnjs.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">JavaScript</a>
+            |
+            <a href="learnphp.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">PhP</a> |
+            <a href="learnreact.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">React</a>
+        </div>
+        <header>
+            <div class="php-logo">🐘</div>
+            <h1>Mini Formation PHP Complète</h1>
+            <p>Apprenez PHP et MySQL - Du débutant au développeur</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#module1">Syntaxe PHP</a></li>
+                <li><a href="#module2">Formulaires</a></li>
+                <li><a href="#module3">Sessions</a></li>
+                <li><a href="#module4">Base de données</a></li>
+                <li><a href="#module5">CRUD</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <section id="intro" class="module">
+                <h2><span class="module-number">📚</span> Introduction à PHP</h2>
+
+                <p>PHP (Hypertext Preprocessor) est un langage de programmation côté serveur particulièrement adapté au
+                    développement web. Il permet de créer des pages web dynamiques, de traiter des formulaires, de gérer
+                    des sessions utilisateur et d'interagir avec des bases de données.</p>
+
+                <h3>Pourquoi apprendre PHP ?</h3>
+                <ul>
+                    <li><strong>Facile à apprendre :</strong> Syntaxe simple et intuitive pour les débutants</li>
+                    <li><strong>Très populaire :</strong> Utilisé par plus de 75% des sites web (WordPress, Facebook,
+                        Wikipedia)</li>
+                    <li><strong>Open Source :</strong> Gratuit et supporté par une large communauté</li>
+                    <li><strong>Excellente intégration :</strong> Fonctionne parfaitement avec MySQL, HTML, CSS,
+                        JavaScript</li>
+                    <li><strong>Opportunités professionnelles :</strong> Nombreux emplois et projets freelance</li>
+                </ul>
+
+                <h3>Installation et configuration</h3>
+                <p>Pour développer en PHP, vous avez besoin d'un serveur web. Les solutions les plus simples :</p>
+                <ul>
+                    <li><strong>XAMPP</strong> (Windows, Mac, Linux) - Recommandé pour débuter</li>
+                    <li><strong>WAMP</strong> (Windows)</li>
+                    <li><strong>MAMP</strong> (Mac)</li>
+                    <li><strong>LAMP</strong> (Linux)</li>
+                </ul>
+
+                <div class="tips">
+                    <strong>💡 Premier pas :</strong> Installez XAMPP, démarrez Apache et MySQL, puis créez un fichier
+                    <code>test.php</code> dans le dossier <code>htdocs</code> avec le code
+                    <code>&lt;?php phpinfo(); ?&gt;</code>. Accédez à <code>localhost/test.php</code> dans votre
+                    navigateur.
+                </div>
+            </section>
+
+            <section id="module1" class="module">
+                <h2><span class="module-number">1</span> Syntaxe PHP - Les Fondamentaux</h2>
+
+                <h3>1.1 Structure de base</h3>
+                <p>Un fichier PHP commence toujours par la balise ouvrante <code>&lt;?php</code> :</p>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Ceci est un commentaire sur une ligne</span>
+
+                    <span class="comment">/*
+                        Ceci est un commentaire
+                        sur plusieurs lignes
+                        */</span>
+
+                    <span class="keyword">echo</span> <span class="string">"Bonjour le monde !"</span>;
+
+                    <span class="comment">// La balise fermante ?&gt; est optionnelle en fin de fichier</span>
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>1.2 Variables et types de données</h3>
+                <p>Les variables en PHP commencent par le symbole <code>$</code> :</p>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Types de base</span>
+                    <span class="variable">$nom</span> = <span class="string">"Jean"</span>; <span class="comment">//
+                        String (chaîne)</span>
+                    <span class="variable">$age</span> = <span class="string">25</span>; <span class="comment">//
+                        Integer (entier)</span>
+                    <span class="variable">$taille</span> = <span class="string">1.75</span>; <span class="comment">//
+                        Float (décimal)</span>
+                    <span class="variable">$estMajeur</span> = <span class="keyword">true</span>; <span
+                        class="comment">// Boolean (booléen)</span>
+                    <span class="variable">$valeurNulle</span> = <span class="keyword">null</span>; <span
+                        class="comment">// Null</span>
+
+                    <span class="comment">// Tableaux</span>
+                    <span class="variable">$fruits</span> = <span class="keyword">array</span>(<span
+                        class="string">"Pomme"</span>, <span class="string">"Banane"</span>, <span
+                        class="string">"Orange"</span>);
+                    <span class="variable">$fruits</span> = [<span class="string">"Pomme"</span>, <span
+                        class="string">"Banane"</span>, <span class="string">"Orange"</span>]; <span class="comment">//
+                        Syntaxe courte (PHP 5.4+)</span>
+
+                    <span class="comment">// Tableau associatif</span>
+                    <span class="variable">$personne</span> = [
+                    <span class="string">"nom"</span> => <span class="string">"Dupont"</span>,
+                    <span class="string">"prenom"</span> => <span class="string">"Marie"</span>,
+                    <span class="string">"age"</span> => <span class="string">30</span>
+                    ];
+
+                    <span class="comment">// Affichage</span>
+                    <span class="keyword">echo</span> <span class="variable">$nom</span>;
+                    <span class="keyword">echo</span> <span class="variable">$fruits</span>[<span
+                        class="string">0</span>]; <span class="comment">// Affiche "Pomme"</span>
+                    <span class="keyword">echo</span> <span class="variable">$personne</span>[<span
+                        class="string">"nom"</span>]; <span class="comment">// Affiche "Dupont"</span>
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>1.3 Opérateurs</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Arithmétiques</span>
+                    <span class="variable">$somme</span> = <span class="string">10</span> + <span
+                        class="string">5</span>; <span class="comment">// Addition</span>
+                    <span class="variable">$diff</span> = <span class="string">10</span> - <span
+                        class="string">5</span>; <span class="comment">// Soustraction</span>
+                    <span class="variable">$produit</span> = <span class="string">10</span> * <span
+                        class="string">5</span>; <span class="comment">// Multiplication</span>
+                    <span class="variable">$quotient</span> = <span class="string">10</span> / <span
+                        class="string">5</span>; <span class="comment">// Division</span>
+                    <span class="variable">$reste</span> = <span class="string">10</span> % <span
+                        class="string">3</span>; <span class="comment">// Modulo</span>
+
+                    <span class="comment">// Concaténation</span>
+                    <span class="variable">$texte</span> = <span class="string">"Bonjour "</span> . <span
+                        class="string">"monde"</span>;
+                    <span class="variable">$texte</span> .= <span class="string">" !"</span>; <span class="comment">//
+                        Bonjour monde !</span>
+
+                    <span class="comment">// Comparaison</span>
+                    <span class="variable">$a</span> == <span class="variable">$b</span> <span class="comment">// Égal
+                        (valeur)</span>
+                    <span class="variable">$a</span> === <span class="variable">$b</span> <span class="comment">//
+                        Identique (valeur et type)</span>
+                    <span class="variable">$a</span> != <span class="variable">$b</span> <span class="comment">//
+                        Différent</span>
+                    <span class="variable">$a</span> &lt; <span class="variable">$b</span> <span class="comment">//
+                        Inférieur</span>
+                    <span class="variable">$a</span> &gt; <span class="variable">$b</span> <span class="comment">//
+                        Supérieur</span>
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>1.4 Structures de contrôle</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// If / Else</span>
+                    <span class="variable">$age</span> = <span class="string">20</span>;
+                    <span class="keyword">if</span> (<span class="variable">$age</span> &gt;= <span
+                        class="string">18</span>) {
+                    <span class="keyword">echo</span> <span class="string">"Majeur"</span>;
+                    } <span class="keyword">elseif</span> (<span class="variable">$age</span> &gt;= <span
+                        class="string">13</span>) {
+                    <span class="keyword">echo</span> <span class="string">"Adolescent"</span>;
+                    } <span class="keyword">else</span> {
+                    <span class="keyword">echo</span> <span class="string">"Enfant"</span>;
+                    }
+
+                    <span class="comment">// Switch</span>
+                    <span class="variable">$jour</span> = <span class="string">"lundi"</span>;
+                    <span class="keyword">switch</span> (<span class="variable">$jour</span>) {
+                    <span class="keyword">case</span> <span class="string">"lundi"</span>:
+                    <span class="keyword">echo</span> <span class="string">"Début de semaine"</span>;
+                    <span class="keyword">break</span>;
+                    <span class="keyword">case</span> <span class="string">"vendredi"</span>:
+                    <span class="keyword">echo</span> <span class="string">"Weekend bientôt"</span>;
+                    <span class="keyword">break</span>;
+                    <span class="keyword">default</span>:
+                    <span class="keyword">echo</span> <span class="string">"Un jour normal"</span>;
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>1.5 Boucles</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Boucle for</span>
+                    <span class="keyword">for</span> (<span class="variable">$i</span> = <span class="string">0</span>;
+                    <span class="variable">$i</span> &lt; <span class="string">5</span>; <span
+                        class="variable">$i</span>++) {
+                    <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">"
+                        "</span>;
+                    }
+
+                    <span class="comment">// Boucle while</span>
+                    <span class="variable">$compteur</span> = <span class="string">0</span>;
+                    <span class="keyword">while</span> (<span class="variable">$compteur</span> &lt; <span
+                        class="string">3</span>) {
+                    <span class="keyword">echo</span> <span class="variable">$compteur</span>;
+                    <span class="variable">$compteur</span>++;
+                    }
+
+                    <span class="comment">// Boucle foreach (pour les tableaux)</span>
+                    <span class="variable">$fruits</span> = [<span class="string">"Pomme"</span>, <span
+                        class="string">"Banane"</span>, <span class="string">"Orange"</span>];
+                    <span class="keyword">foreach</span> (<span class="variable">$fruits</span> <span
+                        class="keyword">as</span> <span class="variable">$fruit</span>) {
+                    <span class="keyword">echo</span> <span class="variable">$fruit</span> . <span class="string">"
+                        "</span>;
+                    }
+
+                    <span class="comment">// Foreach avec clé et valeur</span>
+                    <span class="variable">$personne</span> = [<span class="string">"nom"</span> => <span
+                        class="string">"Dupont"</span>, <span class="string">"age"</span> => <span
+                        class="string">30</span>];
+                    <span class="keyword">foreach</span> (<span class="variable">$personne</span> <span
+                        class="keyword">as</span> <span class="variable">$cle</span> => <span
+                        class="variable">$valeur</span>) {
+                    <span class="keyword">echo</span> <span class="variable">$cle</span> . <span class="string">":
+                        "</span> . <span class="variable">$valeur</span> . <span class="string">"&lt;br&gt;"</span>;
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>1.6 Fonctions</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Déclaration de fonction</span>
+                    <span class="keyword">function</span> <span class="function">direBonjour</span>(<span
+                        class="variable">$nom</span>) {
+                    <span class="keyword">return</span> <span class="string">"Bonjour "</span> . <span
+                        class="variable">$nom</span> . <span class="string">" !"</span>;
+                    }
+
+                    <span class="comment">// Appel de fonction</span>
+                    <span class="keyword">echo</span> <span class="function">direBonjour</span>(<span
+                        class="string">"Marie"</span>);
+
+                    <span class="comment">// Fonction avec valeur par défaut</span>
+                    <span class="keyword">function</span> <span class="function">calculer</span>(<span
+                        class="variable">$a</span>, <span class="variable">$b</span> = <span class="string">10</span>) {
+                    <span class="keyword">return</span> <span class="variable">$a</span> + <span
+                        class="variable">$b</span>;
+                    }
+
+                    <span class="keyword">echo</span> <span class="function">calculer</span>(<span
+                        class="string">5</span>); <span class="comment">// Retourne 15</span>
+                    <span class="keyword">echo</span> <span class="function">calculer</span>(<span
+                        class="string">5</span>, <span class="string">3</span>); <span class="comment">// Retourne
+                        8</span>
+
+                    <span class="comment">// Fonctions utiles intégrées</span>
+                    <span class="function">strlen</span>(<span class="string">"texte"</span>); <span class="comment">//
+                        Longueur d'une chaîne</span>
+                    <span class="function">strtoupper</span>(<span class="string">"texte"</span>); <span
+                        class="comment">// En majuscules</span>
+                    <span class="function">strtolower</span>(<span class="string">"TEXTE"</span>); <span
+                        class="comment">// En minuscules</span>
+                    <span class="function">trim</span>(<span class="string">" texte "</span>); <span class="comment">//
+                        Supprime espaces</span>
+                    <span class="function">count</span>(<span class="variable">$tableau</span>); <span
+                        class="comment">// Nombre d'éléments</span>
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Attention :</strong> PHP est sensible à la casse pour les variables (<code>$nom</code> ≠
+                    <code>$Nom</code>) mais pas pour les fonctions et mots-clés.
+                </div>
+            </section>
+
+            <section id="module2" class="module">
+                <h2><span class="module-number">2</span> Traitement des Formulaires</h2>
+
+                <h3>2.1 Création d'un formulaire HTML</h3>
+                <div class="code-block"><span class="comment">&lt;!-- formulaire.html --&gt;</span>
+                    <span class="tag">&lt;form</span> <span class="keyword">action</span>=<span
+                        class="string">"traitement.php"</span> <span class="keyword">method</span>=<span
+                        class="string">"POST"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;label&gt;</span>Nom :<span class="tag">&lt;/label&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"text"</span> <span class="keyword">name</span>=<span class="string">"nom"</span>
+                    <span class="keyword">required</span><span class="tag">&gt;</span>
+
+                    <span class="tag">&lt;label&gt;</span>Email :<span class="tag">&lt;/label&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"email"</span> <span class="keyword">name</span>=<span
+                        class="string">"email"</span> <span class="keyword">required</span><span class="tag">&gt;</span>
+
+                    <span class="tag">&lt;label&gt;</span>Message :<span class="tag">&lt;/label&gt;</span>
+                    <span class="tag">&lt;textarea</span> <span class="keyword">name</span>=<span
+                        class="string">"message"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+                    <span class="tag">&lt;button</span> <span class="keyword">type</span>=<span
+                        class="string">"submit"</span><span class="tag">&gt;</span>Envoyer<span
+                        class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;/form&gt;</span>
+                </div>
+
+                <h3>2.2 Récupération des données - Méthode POST</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// traitement.php</span>
+
+                    <span class="comment">// Vérifier si le formulaire a été soumis</span>
+                    <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span
+                        class="string">"REQUEST_METHOD"</span>] == <span class="string">"POST"</span>) {
+
+                    <span class="comment">// Récupérer les données</span>
+                    <span class="variable">$nom</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"nom"</span>];
+                    <span class="variable">$email</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"email"</span>];
+                    <span class="variable">$message</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"message"</span>];
+
+                    <span class="keyword">echo</span> <span class="string">"Nom : "</span> . <span
+                        class="variable">$nom</span> . <span class="string">"&lt;br&gt;"</span>;
+                    <span class="keyword">echo</span> <span class="string">"Email : "</span> . <span
+                        class="variable">$email</span> . <span class="string">"&lt;br&gt;"</span>;
+                    <span class="keyword">echo</span> <span class="string">"Message : "</span> . <span
+                        class="variable">$message</span>;
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>2.3 Récupération des données - Méthode GET</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// URL: page.php?nom=Jean&age=25</span>
+
+                    <span class="variable">$nom</span> = <span class="variable">$_GET</span>[<span
+                        class="string">"nom"</span>]; <span class="comment">// Récupère "Jean"</span>
+                    <span class="variable">$age</span> = <span class="variable">$_GET</span>[<span
+                        class="string">"age"</span>]; <span class="comment">// Récupère "25"</span>
+
+                    <span class="keyword">echo</span> <span class="string">"Bonjour "</span> . <span
+                        class="variable">$nom</span> . <span class="string">", vous avez "</span> . <span
+                        class="variable">$age</span> . <span class="string">" ans."</span>;
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="info">
+                    <strong>📘 POST vs GET :</strong>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>POST :</strong> Données invisibles dans l'URL, idéal pour les formulaires sensibles
+                            (login, inscription)</li>
+                        <li><strong>GET :</strong> Données visibles dans l'URL, pratique pour les recherches et filtres
+                        </li>
+                    </ul>
+                </div>
+
+                <h3>2.4 Validation et sécurisation</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span
+                        class="string">"REQUEST_METHOD"</span>] == <span class="string">"POST"</span>) {
+
+                    <span class="comment">// Vérifier si les champs existent</span>
+                    <span class="keyword">if</span> (<span class="function">isset</span>(<span
+                        class="variable">$_POST</span>[<span class="string">"nom"</span>]) && <span
+                        class="function">isset</span>(<span class="variable">$_POST</span>[<span
+                        class="string">"email"</span>])) {
+
+                    <span class="comment">// Nettoyer les données (supprimer balises HTML/espaces)</span>
+                    <span class="variable">$nom</span> = <span class="function">htmlspecialchars</span>(<span
+                        class="function">trim</span>(<span class="variable">$_POST</span>[<span
+                        class="string">"nom"</span>]));
+                    <span class="variable">$email</span> = <span class="function">filter_var</span>(<span
+                        class="variable">$_POST</span>[<span class="string">"email"</span>], FILTER_SANITIZE_EMAIL);
+
+                    <span class="comment">// Validation</span>
+                    <span class="variable">$erreurs</span> = [];
+
+                    <span class="keyword">if</span> (<span class="function">empty</span>(<span
+                        class="variable">$nom</span>)) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Le nom est requis"</span>;
+                    }
+
+                    <span class="keyword">if</span> (!<span class="function">filter_var</span>(<span
+                        class="variable">$email</span>, FILTER_VALIDATE_EMAIL)) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Email invalide"</span>;
+                    }
+
+                    <span class="comment">// Si pas d'erreurs, traiter les données</span>
+                    <span class="keyword">if</span> (<span class="function">empty</span>(<span
+                        class="variable">$erreurs</span>)) {
+                    <span class="keyword">echo</span> <span class="string">"Formulaire valide !"</span>;
+                    <span class="comment">// Traitement des données...</span>
+                    } <span class="keyword">else</span> {
+                    <span class="comment">// Afficher les erreurs</span>
+                    <span class="keyword">foreach</span> (<span class="variable">$erreurs</span> <span
+                        class="keyword">as</span> <span class="variable">$erreur</span>) {
+                    <span class="keyword">echo</span> <span class="string">"&lt;p style='color:red'&gt;"</span> . <span
+                        class="variable">$erreur</span> . <span class="string">"&lt;/p&gt;"</span>;
+                    }
+                    }
+                    }
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Sécurité :</strong> Toujours utiliser <code>htmlspecialchars()</code> pour afficher des
+                    données utilisateur et prévenir les attaques XSS (Cross-Site Scripting).
+                </div>
+
+                <h3>2.5 Upload de fichiers</h3>
+                <div class="code-block"><span class="comment">&lt;!-- Formulaire avec upload --&gt;</span>
+                    <span class="tag">&lt;form</span> <span class="keyword">action</span>=<span
+                        class="string">"upload.php"</span> <span class="keyword">method</span>=<span
+                        class="string">"POST"</span> <span class="keyword">enctype</span>=<span
+                        class="string">"multipart/form-data"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"file"</span> <span class="keyword">name</span>=<span
+                        class="string">"fichier"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="keyword">type</span>=<span
+                        class="string">"submit"</span><span class="tag">&gt;</span>Envoyer<span
+                        class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;/form&gt;</span>
+                </div>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// upload.php</span>
+                    <span class="keyword">if</span> (<span class="function">isset</span>(<span
+                        class="variable">$_FILES</span>[<span class="string">"fichier"</span>])) {
+
+                    <span class="variable">$fichier</span> = <span class="variable">$_FILES</span>[<span
+                        class="string">"fichier"</span>];
+                    <span class="variable">$nomFichier</span> = <span class="variable">$fichier</span>[<span
+                        class="string">"name"</span>];
+                    <span class="variable">$tmpName</span> = <span class="variable">$fichier</span>[<span
+                        class="string">"tmp_name"</span>];
+                    <span class="variable">$taille</span> = <span class="variable">$fichier</span>[<span
+                        class="string">"size"</span>];
+                    <span class="variable">$erreur</span> = <span class="variable">$fichier</span>[<span
+                        class="string">"error"</span>];
+
+                    <span class="comment">// Vérifications</span>
+                    <span class="keyword">if</span> (<span class="variable">$erreur</span> == <span
+                        class="string">0</span>) {
+                    <span class="keyword">if</span> (<span class="variable">$taille</span> &lt; <span
+                        class="string">5000000</span>) { <span class="comment">// 5 Mo max</span>
+                    <span class="variable">$destination</span> = <span class="string">"uploads/"</span> . <span
+                        class="variable">$nomFichier</span>;
+                    <span class="function">move_uploaded_file</span>(<span class="variable">$tmpName</span>, <span
+                        class="variable">$destination</span>);
+                    <span class="keyword">echo</span> <span class="string">"Fichier uploadé avec succès !"</span>;
+                    } <span class="keyword">else</span> {
+                    <span class="keyword">echo</span> <span class="string">"Fichier trop volumineux"</span>;
+                    }
+                    }
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+            </section>
+
+            <section id="module3" class="module">
+                <h2><span class="module-number">3</span> Gestion des Sessions</h2>
+
+                <h3>3.1 Démarrer une session</h3>
+                <p>Les sessions permettent de stocker des informations sur un utilisateur entre plusieurs pages.</p>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Toujours démarrer la session en haut du fichier</span>
+                    <span class="function">session_start</span>();
+
+                    <span class="comment">// Stocker des données en session</span>
+                    <span class="variable">$_SESSION</span>[<span class="string">"utilisateur"</span>] = <span
+                        class="string">"Jean"</span>;
+                    <span class="variable">$_SESSION</span>[<span class="string">"role"</span>] = <span
+                        class="string">"admin"</span>;
+                    <span class="variable">$_SESSION</span>[<span class="string">"connecte"</span>] = <span
+                        class="keyword">true</span>;
+
+                    <span class="keyword">echo</span> <span class="string">"Session démarrée pour "</span> . <span
+                        class="variable">$_SESSION</span>[<span class="string">"utilisateur"</span>];
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>3.2 Système de connexion complet</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// login.php</span>
+                    <span class="function">session_start</span>();
+
+                    <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span
+                        class="string">"REQUEST_METHOD"</span>] == <span class="string">"POST"</span>) {
+
+                    <span class="variable">$email</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"email"</span>];
+                    <span class="variable">$password</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"password"</span>];
+
+                    <span class="comment">// Vérifier les identifiants (exemple simplifié)</span>
+                    <span class="keyword">if</span> (<span class="variable">$email</span> == <span
+                        class="string">"user@example.com"</span> && <span class="variable">$password</span> == <span
+                        class="string">"123456"</span>) {
+
+                    <span class="comment">// Connexion réussie</span>
+                    <span class="variable">$_SESSION</span>[<span class="string">"user_id"</span>] = <span
+                        class="string">1</span>;
+                    <span class="variable">$_SESSION</span>[<span class="string">"email"</span>] = <span
+                        class="variable">$email</span>;
+                    <span class="variable">$_SESSION</span>[<span class="string">"connecte"</span>] = <span
+                        class="keyword">true</span>;
+
+                    <span class="comment">// Redirection</span>
+                    <span class="function">header</span>(<span class="string">"Location: dashboard.php"</span>);
+                    <span class="keyword">exit</span>();
+
+                    } <span class="keyword">else</span> {
+                    <span class="variable">$erreur</span> = <span class="string">"Identifiants incorrects"</span>;
+                    }
+                    }
+                    <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;form</span> <span class="keyword">method</span>=<span
+                        class="string">"POST"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"email"</span> <span class="keyword">name</span>=<span
+                        class="string">"email"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Email"</span> <span class="keyword">required</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"password"</span> <span class="keyword">name</span>=<span
+                        class="string">"password"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Mot de passe"</span> <span class="keyword">required</span><span
+                        class="tag">&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="keyword">type</span>=<span
+                        class="string">"submit"</span><span class="tag">&gt;</span>Se connecter<span
+                        class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">if</span>(<span
+                        class="function">isset</span>(<span class="variable">$erreur</span>)) <span
+                        class="keyword">echo</span> <span class="string">"&lt;p&gt;"</span>.<span
+                        class="variable">$erreur</span>.<span class="string">"&lt;/p&gt;"</span>; <span
+                        class="tag">?&gt;</span>
+                    <span class="tag">&lt;/form&gt;</span>
+                </div>
+
+                <h3>3.3 Page protégée</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// dashboard.php</span>
+                    <span class="function">session_start</span>();
+
+                    <span class="comment">// Vérifier si l'utilisateur est connecté</span>
+                    <span class="keyword">if</span> (!<span class="function">isset</span>(<span
+                        class="variable">$_SESSION</span>[<span class="string">"connecte"</span>]) || <span
+                        class="variable">$_SESSION</span>[<span class="string">"connecte"</span>] !== <span
+                        class="keyword">true</span>) {
+                    <span class="function">header</span>(<span class="string">"Location: login.php"</span>);
+                    <span class="keyword">exit</span>();
+                    }
+
+                    <span class="keyword">echo</span> <span class="string">"Bienvenue "</span> . <span
+                        class="variable">$_SESSION</span>[<span class="string">"email"</span>];
+                    <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;h1&gt;</span>Tableau de bord<span class="tag">&lt;/h1&gt;</span>
+                    <span class="tag">&lt;p&gt;</span>Contenu réservé aux utilisateurs connectés<span
+                        class="tag">&lt;/p&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="keyword">href</span>=<span
+                        class="string">"logout.php"</span><span class="tag">&gt;</span>Se déconnecter<span
+                        class="tag">&lt;/a&gt;</span>
+                </div>
+
+                <h3>3.4 Déconnexion</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// logout.php</span>
+                    <span class="function">session_start</span>();
+
+                    <span class="comment">// Détruire toutes les variables de session</span>
+                    <span class="function">session_unset</span>();
+
+                    <span class="comment">// Détruire la session</span>
+                    <span class="function">session_destroy</span>();
+
+                    <span class="comment">// Redirection</span>
+                    <span class="function">header</span>(<span class="string">"Location: login.php"</span>);
+                    <span class="keyword">exit</span>();
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="tips">
+                    <strong>💡 Bonnes pratiques Sessions :</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Toujours appeler <code>session_start()</code> en début de fichier</li>
+                        <li>Utiliser <code>exit()</code> après <code>header()</code> pour arrêter l'exécution</li>
+                        <li>Ne jamais stocker de mots de passe en clair en session</li>
+                        <li>Régénérer l'ID de session après connexion : <code>session_regenerate_id()</code></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="module4" class="module">
+                <h2><span class="module-number">4</span> Connexion à une Base de Données MySQL</h2>
+
+                <h3>4.1 Création de la base de données</h3>
+                <p>D'abord, créez votre base de données dans phpMyAdmin ou via SQL :</p>
+
+                <div class="code-block"><span class="comment">-- Créer la base de données</span>
+                    <span class="keyword">CREATE DATABASE</span> mon_site;
+
+                    <span class="comment">-- Utiliser la base</span>
+                    <span class="keyword">USE</span> mon_site;
+
+                    <span class="comment">-- Créer une table utilisateurs</span>
+                    <span class="keyword">CREATE TABLE</span> utilisateurs (
+                    id <span class="keyword">INT</span> <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+                    nom <span class="keyword">VARCHAR</span>(<span class="string">100</span>) <span class="keyword">NOT
+                        NULL</span>,
+                    email <span class="keyword">VARCHAR</span>(<span class="string">100</span>) <span
+                        class="keyword">UNIQUE NOT NULL</span>,
+                    mot_de_passe <span class="keyword">VARCHAR</span>(<span class="string">255</span>) <span
+                        class="keyword">NOT NULL</span>,
+                    date_inscription <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+                    );
+                </div>
+
+                <h3>4.2 Connexion avec PDO (Recommandé)</h3>
+                <p>PDO (PHP Data Objects) est la méthode moderne et sécurisée pour se connecter à une base de données.
+                </p>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// config.php - Fichier de configuration</span>
+
+                    <span class="variable">$host</span> = <span class="string">"localhost"</span>;
+                    <span class="variable">$dbname</span> = <span class="string">"mon_site"</span>;
+                    <span class="variable">$username</span> = <span class="string">"root"</span>;
+                    <span class="variable">$password</span> = <span class="string">""</span>; <span class="comment">//
+                        Vide par défaut avec XAMPP</span>
+
+                    <span class="keyword">try</span> {
+                    <span class="comment">// Créer une connexion PDO</span>
+                    <span class="variable">$pdo</span> = <span class="keyword">new</span> <span
+                        class="function">PDO</span>(
+                    <span class="string">"mysql:host=$host;dbname=$dbname;charset=utf8"</span>,
+                    <span class="variable">$username</span>,
+                    <span class="variable">$password</span>
+                    );
+
+                    <span class="comment">// Configurer PDO pour afficher les erreurs</span>
+                    <span class="variable">$pdo</span>-><span class="function">setAttribute</span>(PDO::ATTR_ERRMODE,
+                    PDO::ERRMODE_EXCEPTION);
+
+                    <span class="keyword">echo</span> <span class="string">"Connexion réussie !"</span>;
+
+                    } <span class="keyword">catch</span> (PDOException <span class="variable">$e</span>) {
+                    <span class="keyword">die</span>(<span class="string">"Erreur de connexion : "</span> . <span
+                        class="variable">$e</span>-><span class="function">getMessage</span>());
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="success">
+                    <strong>✅ Avantages de PDO :</strong> Support de plusieurs bases de données, requêtes préparées
+                    (sécurité), gestion d'erreurs améliorée.
+                </div>
+
+                <h3>4.3 Connexion avec MySQLi</h3>
+                <p>Alternative à PDO, spécifique à MySQL :</p>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="variable">$host</span> = <span class="string">"localhost"</span>;
+                    <span class="variable">$username</span> = <span class="string">"root"</span>;
+                    <span class="variable">$password</span> = <span class="string">""</span>;
+                    <span class="variable">$dbname</span> = <span class="string">"mon_site"</span>;
+
+                    <span class="comment">// Créer la connexion</span>
+                    <span class="variable">$conn</span> = <span class="keyword">new</span> <span
+                        class="function">mysqli</span>(<span class="variable">$host</span>, <span
+                        class="variable">$username</span>, <span class="variable">$password</span>, <span
+                        class="variable">$dbname</span>);
+
+                    <span class="comment">// Vérifier la connexion</span>
+                    <span class="keyword">if</span> (<span class="variable">$conn</span>->connect_error) {
+                    <span class="keyword">die</span>(<span class="string">"Connexion échouée: "</span> . <span
+                        class="variable">$conn</span>->connect_error);
+                    }
+
+                    <span class="keyword">echo</span> <span class="string">"Connexion réussie"</span>;
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Sécurité :</strong> Ne jamais mettre les identifiants de connexion directement dans vos
+                    fichiers publics. Utilisez un fichier config.php séparé et ajoutez-le au .gitignore.
+                </div>
+            </section>
+
+            <section id="module5" class="module">
+                <h2><span class="module-number">5</span> Opérations CRUD avec PDO</h2>
+
+                <p>CRUD signifie : <strong>C</strong>reate (Créer), <strong>R</strong>ead (Lire),
+                    <strong>U</strong>pdate (Mettre à jour), <strong>D</strong>elete (Supprimer)</p>
+
+                <h3>5.1 CREATE - Insertion de données</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="keyword">require</span> <span class="string">'config.php'</span>; <span
+                        class="comment">// Fichier de connexion</span>
+
+                    <span class="comment">// Méthode 1 : Requête préparée avec placeholders nommés</span>
+                    <span class="variable">$nom</span> = <span class="string">"Dupont"</span>;
+                    <span class="variable">$email</span> = <span class="string">"dupont@email.com"</span>;
+                    <span class="variable">$password</span> = <span class="function">password_hash</span>(<span
+                        class="string">"motdepasse123"</span>, PASSWORD_DEFAULT);
+
+                    <span class="variable">$sql</span> = <span class="string">"INSERT INTO utilisateurs (nom, email,
+                        mot_de_passe)
+                        VALUES (:nom, :email, :password)"</span>;
+
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([
+                    <span class="string">':nom'</span> => <span class="variable">$nom</span>,
+                    <span class="string">':email'</span> => <span class="variable">$email</span>,
+                    <span class="string">':password'</span> => <span class="variable">$password</span>
+                    ]);
+
+                    <span class="keyword">echo</span> <span class="string">"Utilisateur créé avec l'ID : "</span> .
+                    <span class="variable">$pdo</span>-><span class="function">lastInsertId</span>();
+
+                    <span class="comment">// Méthode 2 : Avec des points d'interrogation</span>
+                    <span class="variable">$sql</span> = <span class="string">"INSERT INTO utilisateurs (nom, email,
+                        mot_de_passe) VALUES (?, ?, ?)"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="variable">$nom</span>, <span class="variable">$email</span>, <span
+                        class="variable">$password</span>]);
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.2 READ - Lecture de données</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Récupérer tous les utilisateurs</span>
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM utilisateurs"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">query</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$utilisateurs</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetchAll</span>(PDO::FETCH_ASSOC);
+
+                    <span class="keyword">foreach</span> (<span class="variable">$utilisateurs</span> <span
+                        class="keyword">as</span> <span class="variable">$user</span>) {
+                    <span class="keyword">echo</span> <span class="variable">$user</span>[<span
+                        class="string">'nom'</span>] . <span class="string">" - "</span> . <span
+                        class="variable">$user</span>[<span class="string">'email'</span>] . <span
+                        class="string">"&lt;br&gt;"</span>;
+                    }
+
+                    <span class="comment">// Récupérer UN utilisateur par ID</span>
+                    <span class="variable">$id</span> = <span class="string">1</span>;
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM utilisateurs WHERE id =
+                        :id"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':id'</span> => <span class="variable">$id</span>]);
+                    <span class="variable">$user</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetch</span>(PDO::FETCH_ASSOC);
+
+                    <span class="keyword">if</span> (<span class="variable">$user</span>) {
+                    <span class="keyword">echo</span> <span class="string">"Nom : "</span> . <span
+                        class="variable">$user</span>[<span class="string">'nom'</span>];
+                    } <span class="keyword">else</span> {
+                    <span class="keyword">echo</span> <span class="string">"Utilisateur non trouvé"</span>;
+                    }
+
+                    <span class="comment">// Compter le nombre d'utilisateurs</span>
+                    <span class="variable">$sql</span> = <span class="string">"SELECT COUNT(*) FROM
+                        utilisateurs"</span>;
+                    <span class="variable">$count</span> = <span class="variable">$pdo</span>-><span
+                        class="function">query</span>(<span class="variable">$sql</span>)-><span
+                        class="function">fetchColumn</span>();
+                    <span class="keyword">echo</span> <span class="string">"Total : "</span> . <span
+                        class="variable">$count</span> . <span class="string">" utilisateurs"</span>;
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.3 UPDATE - Mise à jour de données</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Mettre à jour un utilisateur</span>
+                    <span class="variable">$id</span> = <span class="string">1</span>;
+                    <span class="variable">$nouveauNom</span> = <span class="string">"Martin"</span>;
+                    <span class="variable">$nouvelEmail</span> = <span class="string">"martin@email.com"</span>;
+
+                    <span class="variable">$sql</span> = <span class="string">"UPDATE utilisateurs
+                        SET nom = :nom, email = :email
+                        WHERE id = :id"</span>;
+
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([
+                    <span class="string">':nom'</span> => <span class="variable">$nouveauNom</span>,
+                    <span class="string">':email'</span> => <span class="variable">$nouvelEmail</span>,
+                    <span class="string">':id'</span> => <span class="variable">$id</span>
+                    ]);
+
+                    <span class="keyword">echo</span> <span class="variable">$stmt</span>-><span
+                        class="function">rowCount</span>() . <span class="string">" ligne(s) mise(s) à jour"</span>;
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.4 DELETE - Suppression de données</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Supprimer un utilisateur</span>
+                    <span class="variable">$id</span> = <span class="string">1</span>;
+
+                    <span class="variable">$sql</span> = <span class="string">"DELETE FROM utilisateurs WHERE id =
+                        :id"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':id'</span> => <span class="variable">$id</span>]);
+
+                    <span class="keyword">if</span> (<span class="variable">$stmt</span>-><span
+                        class="function">rowCount</span>() > <span class="string">0</span>) {
+                    <span class="keyword">echo</span> <span class="string">"Utilisateur supprimé"</span>;
+                    } <span class="keyword">else</span> {
+                    <span class="keyword">echo</span> <span class="string">"Aucun utilisateur trouvé"</span>;
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.5 Exemple complet : Système d'inscription</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// inscription.php</span>
+                    <span class="function">session_start</span>();
+                    <span class="keyword">require</span> <span class="string">'config.php'</span>;
+
+                    <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span
+                        class="string">"REQUEST_METHOD"</span>] == <span class="string">"POST"</span>) {
+
+                    <span class="variable">$nom</span> = <span class="function">trim</span>(<span
+                        class="variable">$_POST</span>[<span class="string">"nom"</span>]);
+                    <span class="variable">$email</span> = <span class="function">trim</span>(<span
+                        class="variable">$_POST</span>[<span class="string">"email"</span>]);
+                    <span class="variable">$password</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"password"</span>];
+                    <span class="variable">$confirmPassword</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"confirm_password"</span>];
+
+                    <span class="variable">$erreurs</span> = [];
+
+                    <span class="comment">// Validation</span>
+                    <span class="keyword">if</span> (<span class="function">empty</span>(<span
+                        class="variable">$nom</span>)) <span class="variable">$erreurs</span>[] = <span
+                        class="string">"Le nom est requis"</span>;
+                    <span class="keyword">if</span> (!<span class="function">filter_var</span>(<span
+                        class="variable">$email</span>, FILTER_VALIDATE_EMAIL)) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Email invalide"</span>;
+                    }
+                    <span class="keyword">if</span> (<span class="function">strlen</span>(<span
+                        class="variable">$password</span>) &lt; <span class="string">6</span>) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Le mot de passe doit contenir au
+                        moins 6 caractères"</span>;
+                    }
+                    <span class="keyword">if</span> (<span class="variable">$password</span> !== <span
+                        class="variable">$confirmPassword</span>) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Les mots de passe ne correspondent
+                        pas"</span>;
+                    }
+
+                    <span class="comment">// Vérifier si l'email existe déjà</span>
+                    <span class="keyword">if</span> (<span class="function">empty</span>(<span
+                        class="variable">$erreurs</span>)) {
+                    <span class="variable">$sql</span> = <span class="string">"SELECT id FROM utilisateurs WHERE email =
+                        :email"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':email'</span> => <span class="variable">$email</span>]);
+
+                    <span class="keyword">if</span> (<span class="variable">$stmt</span>-><span
+                        class="function">fetch</span>()) {
+                    <span class="variable">$erreurs</span>[] = <span class="string">"Cet email est déjà utilisé"</span>;
+                    }
+                    }
+
+                    <span class="comment">// Si pas d'erreurs, créer l'utilisateur</span>
+                    <span class="keyword">if</span> (<span class="function">empty</span>(<span
+                        class="variable">$erreurs</span>)) {
+                    <span class="variable">$passwordHash</span> = <span class="function">password_hash</span>(<span
+                        class="variable">$password</span>, PASSWORD_DEFAULT);
+
+                    <span class="variable">$sql</span> = <span class="string">"INSERT INTO utilisateurs (nom, email,
+                        mot_de_passe)
+                        VALUES (:nom, :email, :password)"</span>;
+
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([
+                    <span class="string">':nom'</span> => <span class="variable">$nom</span>,
+                    <span class="string">':email'</span> => <span class="variable">$email</span>,
+                    <span class="string">':password'</span> => <span class="variable">$passwordHash</span>
+                    ]);
+
+                    <span class="variable">$_SESSION</span>[<span class="string">'message'</span>] = <span
+                        class="string">"Inscription réussie !"</span>;
+                    <span class="function">header</span>(<span class="string">"Location: login.php"</span>);
+                    <span class="keyword">exit</span>();
+                    }
+                    }
+                    <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;h2&gt;</span>Inscription<span class="tag">&lt;/h2&gt;</span>
+
+                    <span class="tag">&lt;?php</span> <span class="keyword">if</span> (!<span
+                        class="function">empty</span>(<span class="variable">$erreurs</span>)): <span
+                        class="tag">?&gt;</span>
+                    <span class="tag">&lt;div</span> <span class="keyword">style</span>=<span class="string">"color:
+                        red;"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">foreach</span> (<span
+                        class="variable">$erreurs</span> <span class="keyword">as</span> <span
+                        class="variable">$erreur</span>): <span class="tag">?&gt;</span>
+                    <span class="tag">&lt;p&gt;</span><span class="tag">&lt;?php</span> <span
+                        class="keyword">echo</span> <span class="variable">$erreur</span>; <span
+                        class="tag">?&gt;&lt;/p&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">endforeach</span>; <span
+                        class="tag">?&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">endif</span>; <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;form</span> <span class="keyword">method</span>=<span
+                        class="string">"POST"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"text"</span> <span class="keyword">name</span>=<span class="string">"nom"</span>
+                    <span class="keyword">placeholder</span>=<span class="string">"Nom"</span> <span
+                        class="keyword">required</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"email"</span> <span class="keyword">name</span>=<span
+                        class="string">"email"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Email"</span> <span class="keyword">required</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"password"</span> <span class="keyword">name</span>=<span
+                        class="string">"password"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Mot de passe"</span> <span class="keyword">required</span><span
+                        class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"password"</span> <span class="keyword">name</span>=<span
+                        class="string">"confirm_password"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Confirmer"</span> <span class="keyword">required</span><span
+                        class="tag">&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="keyword">type</span>=<span
+                        class="string">"submit"</span><span class="tag">&gt;</span>S'inscrire<span
+                        class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;/form&gt;</span>
+                </div>
+
+                <h3>5.6 Exemple complet : Système de connexion sécurisé</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// login.php</span>
+                    <span class="function">session_start</span>();
+                    <span class="keyword">require</span> <span class="string">'config.php'</span>;
+
+                    <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span
+                        class="string">"REQUEST_METHOD"</span>] == <span class="string">"POST"</span>) {
+
+                    <span class="variable">$email</span> = <span class="function">trim</span>(<span
+                        class="variable">$_POST</span>[<span class="string">"email"</span>]);
+                    <span class="variable">$password</span> = <span class="variable">$_POST</span>[<span
+                        class="string">"password"</span>];
+
+                    <span class="comment">// Récupérer l'utilisateur</span>
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM utilisateurs WHERE email =
+                        :email"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':email'</span> => <span class="variable">$email</span>]);
+                    <span class="variable">$user</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetch</span>(PDO::FETCH_ASSOC);
+
+                    <span class="comment">// Vérifier le mot de passe</span>
+                    <span class="keyword">if</span> (<span class="variable">$user</span> && <span
+                        class="function">password_verify</span>(<span class="variable">$password</span>, <span
+                        class="variable">$user</span>[<span class="string">'mot_de_passe'</span>])) {
+
+                    <span class="comment">// Connexion réussie</span>
+                    <span class="function">session_regenerate_id</span>(); <span class="comment">// Sécurité</span>
+
+                    <span class="variable">$_SESSION</span>[<span class="string">'user_id'</span>] = <span
+                        class="variable">$user</span>[<span class="string">'id'</span>];
+                    <span class="variable">$_SESSION</span>[<span class="string">'nom'</span>] = <span
+                        class="variable">$user</span>[<span class="string">'nom'</span>];
+                    <span class="variable">$_SESSION</span>[<span class="string">'email'</span>] = <span
+                        class="variable">$user</span>[<span class="string">'email'</span>];
+                    <span class="variable">$_SESSION</span>[<span class="string">'connecte'</span>] = <span
+                        class="keyword">true</span>;
+
+                    <span class="function">header</span>(<span class="string">"Location: dashboard.php"</span>);
+                    <span class="keyword">exit</span>();
+
+                    } <span class="keyword">else</span> {
+                    <span class="variable">$erreur</span> = <span class="string">"Email ou mot de passe
+                        incorrect"</span>;
+                    }
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.7 Application CRUD complète - Gestion de produits</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Liste des produits (Read)</span>
+                    <span class="keyword">require</span> <span class="string">'config.php'</span>;
+
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM produits ORDER BY id
+                        DESC"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">query</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$produits</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetchAll</span>(PDO::FETCH_ASSOC);
+                    <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;h1&gt;</span>Gestion des Produits<span class="tag">&lt;/h1&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="keyword">href</span>=<span
+                        class="string">"ajouter_produit.php"</span><span class="tag">&gt;</span>Ajouter un produit<span
+                        class="tag">&lt;/a&gt;</span>
+
+                    <span class="tag">&lt;table</span> <span class="keyword">border</span>=<span
+                        class="string">"1"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;tr&gt;</span>
+                    <span class="tag">&lt;th&gt;</span>ID<span class="tag">&lt;/th&gt;</span>
+                    <span class="tag">&lt;th&gt;</span>Nom<span class="tag">&lt;/th&gt;</span>
+                    <span class="tag">&lt;th&gt;</span>Prix<span class="tag">&lt;/th&gt;</span>
+                    <span class="tag">&lt;th&gt;</span>Stock<span class="tag">&lt;/th&gt;</span>
+                    <span class="tag">&lt;th&gt;</span>Actions<span class="tag">&lt;/th&gt;</span>
+                    <span class="tag">&lt;/tr&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">foreach</span> (<span
+                        class="variable">$produits</span> <span class="keyword">as</span> <span
+                        class="variable">$produit</span>): <span class="tag">?&gt;</span>
+                    <span class="tag">&lt;tr&gt;</span>
+                    <span class="tag">&lt;td&gt;</span><span class="tag">&lt;?php</span> <span
+                        class="keyword">echo</span> <span class="variable">$produit</span>[<span
+                        class="string">'id'</span>]; <span class="tag">?&gt;&lt;/td&gt;</span>
+                    <span class="tag">&lt;td&gt;</span><span class="tag">&lt;?php</span> <span
+                        class="keyword">echo</span> <span class="function">htmlspecialchars</span>(<span
+                        class="variable">$produit</span>[<span class="string">'nom'</span>]); <span
+                        class="tag">?&gt;&lt;/td&gt;</span>
+                    <span class="tag">&lt;td&gt;</span><span class="tag">&lt;?php</span> <span
+                        class="keyword">echo</span> <span class="variable">$produit</span>[<span
+                        class="string">'prix'</span>]; <span class="tag">?&gt;</span> €<span
+                        class="tag">&lt;/td&gt;</span>
+                    <span class="tag">&lt;td&gt;</span><span class="tag">&lt;?php</span> <span
+                        class="keyword">echo</span> <span class="variable">$produit</span>[<span
+                        class="string">'stock'</span>]; <span class="tag">?&gt;&lt;/td&gt;</span>
+                    <span class="tag">&lt;td&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="keyword">href</span>=<span
+                        class="string">"modifier_produit.php?id=&lt;?php echo $produit['id']; ?&gt;"</span><span
+                        class="tag">&gt;</span>Modifier<span class="tag">&lt;/a&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="keyword">href</span>=<span
+                        class="string">"supprimer_produit.php?id=&lt;?php echo $produit['id']; ?&gt;"</span>
+                    <span class="keyword">onclick</span>=<span class="string">"return confirm('Confirmer la suppression
+                        ?')"</span><span class="tag">&gt;</span>Supprimer<span class="tag">&lt;/a&gt;</span>
+                    <span class="tag">&lt;/td&gt;</span>
+                    <span class="tag">&lt;/tr&gt;</span>
+                    <span class="tag">&lt;?php</span> <span class="keyword">endforeach</span>; <span
+                        class="tag">?&gt;</span>
+                    <span class="tag">&lt;/table&gt;</span>
+                </div>
+
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// supprimer_produit.php (Delete)</span>
+                    <span class="keyword">require</span> <span class="string">'config.php'</span>;
+
+                    <span class="keyword">if</span> (<span class="function">isset</span>(<span
+                        class="variable">$_GET</span>[<span class="string">'id'</span>])) {
+                    <span class="variable">$id</span> = <span class="variable">$_GET</span>[<span
+                        class="string">'id'</span>];
+
+                    <span class="variable">$sql</span> = <span class="string">"DELETE FROM produits WHERE id =
+                        :id"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':id'</span> => <span class="variable">$id</span>]);
+
+                    <span class="function">header</span>(<span class="string">"Location: produits.php"</span>);
+                    <span class="keyword">exit</span>();
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <h3>5.8 Recherche et filtrage</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Recherche de produits</span>
+                    <span class="variable">$recherche</span> = <span class="string">""</span>;
+                    <span class="keyword">if</span> (<span class="function">isset</span>(<span
+                        class="variable">$_GET</span>[<span class="string">'search'</span>])) {
+                    <span class="variable">$recherche</span> = <span class="variable">$_GET</span>[<span
+                        class="string">'search'</span>];
+
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM produits
+                        WHERE nom LIKE :search
+                        OR description LIKE :search"</span>;
+
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>([<span
+                        class="string">':search'</span> => <span class="string">"%"</span> . <span
+                        class="variable">$recherche</span> . <span class="string">"%"</span>]);
+                    <span class="variable">$resultats</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetchAll</span>(PDO::FETCH_ASSOC);
+                    }
+                    <span class="tag">?&gt;</span>
+
+                    <span class="tag">&lt;form</span> <span class="keyword">method</span>=<span
+                        class="string">"GET"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;input</span> <span class="keyword">type</span>=<span
+                        class="string">"text"</span> <span class="keyword">name</span>=<span
+                        class="string">"search"</span> <span class="keyword">placeholder</span>=<span
+                        class="string">"Rechercher..."</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="keyword">type</span>=<span
+                        class="string">"submit"</span><span class="tag">&gt;</span>Rechercher<span
+                        class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;/form&gt;</span>
+                </div>
+
+                <h3>5.9 Pagination</h3>
+                <div class="code-block"><span class="tag">&lt;?php</span>
+                    <span class="comment">// Pagination des résultats</span>
+                    <span class="variable">$parPage</span> = <span class="string">10</span>; <span class="comment">//
+                        Nombre de résultats par page</span>
+                    <span class="variable">$page</span> = <span class="function">isset</span>(<span
+                        class="variable">$_GET</span>[<span class="string">'page'</span>]) ? (<span
+                        class="keyword">int</span>)<span class="variable">$_GET</span>[<span
+                        class="string">'page'</span>] : <span class="string">1</span>;
+                    <span class="variable">$debut</span> = (<span class="variable">$page</span> - <span
+                        class="string">1</span>) * <span class="variable">$parPage</span>;
+
+                    <span class="comment">// Compter le total</span>
+                    <span class="variable">$sqlCount</span> = <span class="string">"SELECT COUNT(*) FROM
+                        produits"</span>;
+                    <span class="variable">$total</span> = <span class="variable">$pdo</span>-><span
+                        class="function">query</span>(<span class="variable">$sqlCount</span>)-><span
+                        class="function">fetchColumn</span>();
+                    <span class="variable">$totalPages</span> = <span class="function">ceil</span>(<span
+                        class="variable">$total</span> / <span class="variable">$parPage</span>);
+
+                    <span class="comment">// Récupérer les résultats de la page</span>
+                    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM produits LIMIT :debut,
+                        :parPage"</span>;
+                    <span class="variable">$stmt</span> = <span class="variable">$pdo</span>-><span
+                        class="function">prepare</span>(<span class="variable">$sql</span>);
+                    <span class="variable">$stmt</span>-><span class="function">bindValue</span>(<span
+                        class="string">':debut'</span>, <span class="variable">$debut</span>, PDO::PARAM_INT);
+                    <span class="variable">$stmt</span>-><span class="function">bindValue</span>(<span
+                        class="string">':parPage'</span>, <span class="variable">$parPage</span>, PDO::PARAM_INT);
+                    <span class="variable">$stmt</span>-><span class="function">execute</span>();
+                    <span class="variable">$produits</span> = <span class="variable">$stmt</span>-><span
+                        class="function">fetchAll</span>(PDO::FETCH_ASSOC);
+
+                    <span class="comment">// Affichage de la pagination</span>
+                    <span class="keyword">for</span> (<span class="variable">$i</span> = <span class="string">1</span>;
+                    <span class="variable">$i</span> &lt;= <span class="variable">$totalPages</span>; <span
+                        class="variable">$i</span>++) {
+                    <span class="keyword">echo</span> <span class="string">"&lt;a href='?page="</span> . <span
+                        class="variable">$i</span> . <span class="string">"'&gt;"</span> . <span
+                        class="variable">$i</span> . <span class="string">"&lt;/a&gt; "</span>;
+                    }
+                    <span class="tag">?&gt;</span>
+                </div>
+
+                <div class="tips">
+                    <strong>💡 Astuces CRUD :</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Toujours utiliser des requêtes préparées pour éviter les injections SQL</li>
+                        <li>Utiliser <code>htmlspecialchars()</code> lors de l'affichage de données utilisateur</li>
+                        <li>Hasher les mots de passe avec <code>password_hash()</code></li>
+                        <li>Vérifier <code>password_verify()</code> pour la connexion</li>
+                        <li>Utiliser des transactions pour les opérations multiples</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="module">
+                <h2><span class="module-number">🎯</span> Projet Pratique Final</h2>
+
+                <h3>Mini Blog complet avec :</h3>
+                <ul>
+                    <li>✅ Inscription et connexion sécurisées</li>
+                    <li>✅ Création, lecture, modification, suppression d'articles</li>
+                    <li>✅ Système de commentaires</li>
+                    <li>✅ Gestion des sessions utilisateur</li>
+                    <li>✅ Upload d'images</li>
+                    <li>✅ Pagination des articles</li>
+                    <li>✅ Recherche d'articles</li>
+                </ul>
+
+                <h3>Structure de base de données recommandée :</h3>
+                <div class="code-block"><span class="keyword">CREATE TABLE</span> utilisateurs (
+                    id <span class="keyword">INT AUTO_INCREMENT PRIMARY KEY</span>,
+                    nom <span class="keyword">VARCHAR</span>(<span class="string">100</span>),
+                    email <span class="keyword">VARCHAR</span>(<span class="string">100</span>) <span
+                        class="keyword">UNIQUE</span>,
+                    mot_de_passe <span class="keyword">VARCHAR</span>(<span class="string">255</span>),
+                    date_inscription <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+                    );
+
+                    <span class="keyword">CREATE TABLE</span> articles (
+                    id <span class="keyword">INT AUTO_INCREMENT PRIMARY KEY</span>,
+                    titre <span class="keyword">VARCHAR</span>(<span class="string">200</span>),
+                    contenu <span class="keyword">TEXT</span>,
+                    auteur_id <span class="keyword">INT</span>,
+                    image <span class="keyword">VARCHAR</span>(<span class="string">255</span>),
+                    date_creation <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+                    <span class="keyword">FOREIGN KEY</span> (auteur_id) <span class="keyword">REFERENCES</span>
+                    utilisateurs(id)
+                    );
+
+                    <span class="keyword">CREATE TABLE</span> commentaires (
+                    id <span class="keyword">INT AUTO_INCREMENT PRIMARY KEY</span>,
+                    article_id <span class="keyword">INT</span>,
+                    utilisateur_id <span class="keyword">INT</span>,
+                    contenu <span class="keyword">TEXT</span>,
+                    date_creation <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+                    <span class="keyword">FOREIGN KEY</span> (article_id) <span class="keyword">REFERENCES</span>
+                    articles(id),
+                    <span class="keyword">FOREIGN KEY</span> (utilisateur_id) <span class="keyword">REFERENCES</span>
+                    utilisateurs(id)
+                    );
+                </div>
+
+                <h3>Ressources supplémentaires :</h3>
+                <ul>
+                    <li><strong>Documentation officielle :</strong> php.net</li>
+                    <li><strong>Frameworks populaires :</strong> Laravel, Symfony, CodeIgniter</li>
+                    <li><strong>ORM :</strong> Eloquent (Laravel), Doctrine</li>
+                    <li><strong>Bonnes pratiques :</strong> PSR (PHP Standard Recommendations)</li>
+                    <li><strong>Sécurité :</strong> OWASP PHP Security Cheat Sheet</li>
+                </ul>
+
+                <div class="success">
+                    <strong>✅ Félicitations !</strong> Vous avez maintenant toutes les bases pour développer des
+                    applications web dynamiques avec PHP et MySQL. Continuez à pratiquer en créant vos propres projets !
+                </div>
+
+                <h3>Checklist de sécurité :</h3>
+                <table>
+                    <tr>
+                        <th>Élément</th>
+                        <th>Protection</th>
+                    </tr>
+                    <tr>
+                        <td>Injections SQL</td>
+                        <td>Requêtes préparées (PDO)</td>
+                    </tr>
+                    <tr>
+                        <td>XSS</td>
+                        <td>htmlspecialchars() pour l'affichage</td>
+                    </tr>
+                    <tr>
+                        <td>Mots de passe</td>
+                        <td>password_hash() / password_verify()</td>
+                    </tr>
+                    <tr>
+                        <td>Sessions</td>
+                        <td>session_regenerate_id() après login</td>
+                    </tr>
+                    <tr>
+                        <td>CSRF</td>
+                        <td>Tokens CSRF dans les formulaires</td>
+                    </tr>
+                    <tr>
+                        <td>Upload fichiers</td>
+                        <td>Validation type MIME + taille</td>
+                    </tr>
+                </table>
+            </section>
+
+            <div class="progress-bar">
+                <div class="progress" style="width: 100%;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🐘 Mini Formation PHP & MySQL - 2026</p>
+            <p>Pratiquez, créez, innovez - Le développement web n'attend que vous !</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animation de la barre de progression au scroll
+        window.addEventListener('scroll', function () {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector('.progress').style.width = scrolled + '%';
+        });
+
+        // Smooth scroll pour la navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+
+</html>

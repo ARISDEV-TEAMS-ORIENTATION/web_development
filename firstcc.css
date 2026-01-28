@@ -1,0 +1,242 @@
+/* =====================================================
+   RÉINITIALISATION ET BASE
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #ffffff;
+}
+
+/* =====================================================
+   TEXTE ET TYPOGRAPHIE
+   ===================================================== */
+
+p {
+    font-size: 16px;
+    font-weight: normal;
+    font-style: normal;
+    text-align: left;
+    text-transform: none;
+    text-decoration: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: 1.6;
+    color: #000;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: bold;
+}
+
+/* =====================================================
+   COULEURS ET ARRIÈRE-PLAN
+   ===================================================== */
+
+.box {
+    color: #000000;
+    background-color: #f5f5f5;
+    background-image: url("image.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* =====================================================
+   DIMENSIONS
+   ===================================================== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 300px;
+    height: auto;
+    min-height: 100vh;
+}
+
+/* =====================================================
+   MODÈLE DE BOÎTE (BOX MODEL)
+   ===================================================== */
+
+.card {
+    margin: 20px;
+    padding: 15px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #ccc;
+    border-radius: 8px;
+}
+
+/* =====================================================
+   AFFICHAGE ET VISIBILITÉ
+   ===================================================== */
+
+.hidden {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* =====================================================
+   POSITIONNEMENT
+   ===================================================== */
+
+.positioned {
+    position: relative;
+    top: 10px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* =====================================================
+   FLEXBOX
+   ===================================================== */
+
+.flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.flex-item {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: auto;
+}
+
+/* =====================================================
+   GRID LAYOUT
+   ===================================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+}
+
+.grid-item {
+    grid-column: auto;
+    grid-row: auto;
+}
+
+/* =====================================================
+   BORDURES ET OMBRES
+   ===================================================== */
+
+.shadow-box {
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   TRANSFORMATIONS ET ANIMATIONS
+   ===================================================== */
+
+.transform {
+    transform: rotate(10deg) scale(1.1) translateX(10px);
+}
+
+.transition {
+    transition-property: all;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+@keyframes animationExemple {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.animated {
+    animation-name: animationExemple;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+/* =====================================================
+   LISTES
+   ===================================================== */
+
+ul {
+    list-style-type: disc;
+    list-style-position: inside;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+/* =====================================================
+   TABLEAUX
+   ===================================================== */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td,
+th {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+/* =====================================================
+   FORMULAIRES
+   ===================================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    background-color: #000;
+    color: #fff;
+}
+
+/* =====================================================
+   MEDIA QUERIES (RESPONSIVE)
+   ===================================================== */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .flex {
+        flex-direction: column;
+    }
+}

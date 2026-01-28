@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Complet JavaScript et DOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fa709a;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .section {
+            border: 3px solid #fa709a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background: #fff9f5;
+        }
+
+        .section h2 {
+            color: #fee140;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fa709a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .concept-item {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .concept-item:hover {
+            border-color: #fa709a;
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .concept-name {
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .concept-description {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            margin-top: 8px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .keyword {
+            color: #ff79c6;
+        }
+
+        .string {
+            color: #50fa7b;
+        }
+
+        .function {
+            color: #8be9fd;
+        }
+
+        .comment {
+            color: #6272a4;
+        }
+
+        .number {
+            color: #bd93f9;
+        }
+
+        .tag-label {
+            display: inline-block;
+            background: #fee140;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Menu de navigation entre les cours -->
+        <div
+            style="background: #f0f0f0; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-family: sans-serif;">
+            <a href="index.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">
+                HTML</a> |
+            <!-- <a href="learnhtml.html"
+                        style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">Structure HTML</a> | -->
+            <a href="learncss.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">CSS</a> |
+            <a href="learnjs.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">JavaScript</a>
+            |
+            <a href="learnphp.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">PhP</a>
+            <a href="learnreact.html" style="margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;">React</a>
+        </div>
+        <h1>⚡ Guide Complet JavaScript et DOM</h1>
+        <p class="subtitle">Référence complète des concepts JavaScript et manipulation du DOM</p>
+
+        <div class="section">
+            <h2>📦 Variables et Constantes</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">let</div>
+                    <div class="concept-description">Déclare une variable à portée de bloc (réassignable)</div>
+                    <div class="code-example"><span class="keyword">let</span> nom = <span
+                            class="string">"Alice"</span>;
+                        <span class="keyword">let</span> age = <span class="number">25</span>;
+                        age = <span class="number">26</span>; <span class="comment">// OK</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">const</div>
+                    <div class="concept-description">Déclare une constante (non réassignable)</div>
+                    <div class="code-example"><span class="keyword">const</span> PI = <span
+                            class="number">3.14159</span>;
+                        <span class="keyword">const</span> couleur = <span class="string">"bleu"</span>;
+                        <span class="comment">// couleur = "rouge"; // Erreur!</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">var</div>
+                    <div class="concept-description">Ancienne façon de déclarer (éviter)</div>
+                    <div class="code-example"><span class="keyword">var</span> ancien = <span
+                            class="string">"déconseillé"</span>;
+                        <span class="comment">// Portée de fonction, pas de bloc</span>
+                    </div>
+                    <span class="tag-label">OBSOLÈTE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔢 Types de Données</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">String (chaîne)</div>
+                    <div class="concept-description">Texte entre guillemets</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">"Hello
+                            World"</span>;
+                        <span class="keyword">let</span> autre = <span class="string">'Bonjour'</span>;
+                        <span class="keyword">let</span> template = <span class="string">`Salut ${nom}`</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Number (nombre)</div>
+                    <div class="concept-description">Nombres entiers ou décimaux</div>
+                    <div class="code-example"><span class="keyword">let</span> entier = <span class="number">42</span>;
+                        <span class="keyword">let</span> decimal = <span class="number">3.14</span>;
+                        <span class="keyword">let</span> negatif = <span class="number">-10</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Boolean (booléen)</div>
+                    <div class="concept-description">Vrai ou faux</div>
+                    <div class="code-example"><span class="keyword">let</span> estVrai = <span
+                            class="keyword">true</span>;
+                        <span class="keyword">let</span> estFaux = <span class="keyword">false</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Array (tableau)</div>
+                    <div class="concept-description">Liste ordonnée d'éléments</div>
+                    <div class="code-example"><span class="keyword">let</span> fruits = [<span
+                            class="string">"pomme"</span>, <span class="string">"banane"</span>];
+                        fruits[<span class="number">0</span>]; <span class="comment">// "pomme"</span>
+                        fruits.length; <span class="comment">// 2</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Object (objet)</div>
+                    <div class="concept-description">Collection de paires clé-valeur</div>
+                    <div class="code-example"><span class="keyword">let</span> personne = {
+                        nom: <span class="string">"Alice"</span>,
+                        age: <span class="number">25</span>,
+                        ville: <span class="string">"Paris"</span>
+                        };</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">null / undefined</div>
+                    <div class="concept-description">Absence de valeur</div>
+                    <div class="code-example"><span class="keyword">let</span> vide = <span class="keyword">null</span>;
+                        <span class="keyword">let</span> nonDefini = <span class="keyword">undefined</span>;
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>➕ Opérateurs</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Arithmétiques</div>
+                    <div class="concept-description">Opérations mathématiques</div>
+                    <div class="code-example">+ <span class="comment">// Addition</span>
+                        - <span class="comment">// Soustraction</span>
+                        * <span class="comment">// Multiplication</span>
+                        / <span class="comment">// Division</span>
+                        % <span class="comment">// Modulo (reste)</span>
+                        ** <span class="comment">// Puissance</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Comparaison</div>
+                    <div class="concept-description">Comparer des valeurs</div>
+                    <div class="code-example">== <span class="comment">// Égal (valeur)</span>
+                        === <span class="comment">// Égal strict (type + valeur)</span>
+                        != <span class="comment">// Différent</span>
+                        !== <span class="comment">// Différent strict</span>
+                        > <>= <= <span class="comment">// Comparaisons</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Logiques</div>
+                    <div class="concept-description">Opérations booléennes</div>
+                    <div class="code-example">&& <span class="comment">// ET (AND)</span>
+                        || <span class="comment">// OU (OR)</span>
+                        ! <span class="comment">// NON (NOT)</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Affectation</div>
+                    <div class="concept-description">Assigner des valeurs</div>
+                    <div class="code-example">= <span class="comment">// Affectation simple</span>
+                        += -= *= /= <span class="comment">// Raccourcis</span>
+                        x += <span class="number">5</span>; <span class="comment">// x = x + 5</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔀 Structures Conditionnelles</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">if...else</div>
+                    <div class="concept-description">Condition simple</div>
+                    <div class="code-example"><span class="keyword">if</span> (age >= <span class="number">18</span>) {
+                        console.log(<span class="string">"Majeur"</span>);
+                        } <span class="keyword">else</span> {
+                        console.log(<span class="string">"Mineur"</span>);
+                        }</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">else if</div>
+                    <div class="concept-description">Conditions multiples</div>
+                    <div class="code-example"><span class="keyword">if</span> (note >= <span class="number">90</span>) {
+                        console.log(<span class="string">"A"</span>);
+                        } <span class="keyword">else if</span> (note >= <span class="number">80</span>) {
+                        console.log(<span class="string">"B"</span>);
+                        } <span class="keyword">else</span> {
+                        console.log(<span class="string">"C"</span>);
+                        }</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">switch</div>
+                    <div class="concept-description">Sélection multiple</div>
+                    <div class="code-example"><span class="keyword">switch</span> (jour) {
+                        <span class="keyword">case</span> <span class="number">1</span>:
+                        console.log(<span class="string">"Lundi"</span>);
+                        <span class="keyword">break</span>;
+                        <span class="keyword">case</span> <span class="number">2</span>:
+                        console.log(<span class="string">"Mardi"</span>);
+                        <span class="keyword">break</span>;
+                        <span class="keyword">default</span>:
+                        console.log(<span class="string">"Autre"</span>);
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Opérateur ternaire</div>
+                    <div class="concept-description">Condition raccourcie</div>
+                    <div class="code-example"><span class="keyword">let</span> resultat = age >= <span
+                            class="number">18</span>
+                        ? <span class="string">"Majeur"</span>
+                        : <span class="string">"Mineur"</span>;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔁 Boucles</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">for</div>
+                    <div class="concept-description">Boucle classique avec compteur</div>
+                    <div class="code-example"><span class="keyword">for</span> (<span class="keyword">let</span> i =
+                        <span class="number">0</span>; i < <span class="number">5</span>; i++) {
+                            console.log(i);
+                            }
+                            <span class="comment">// Affiche: 0 1 2 3 4</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">while</div>
+                    <div class="concept-description">Boucle tant que condition vraie</div>
+                    <div class="code-example"><span class="keyword">let</span> i = <span class="number">0</span>;
+                        <span class="keyword">while</span> (i < <span class="number">5</span>) {
+                            console.log(i);
+                            i++;
+                            }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">do...while</div>
+                    <div class="concept-description">Boucle au moins une fois</div>
+                    <div class="code-example"><span class="keyword">let</span> i = <span class="number">0</span>;
+                        <span class="keyword">do</span> {
+                        console.log(i);
+                        i++;
+                        } <span class="keyword">while</span> (i < <span class="number">5</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">for...of</div>
+                    <div class="concept-description">Itérer sur les valeurs</div>
+                    <div class="code-example"><span class="keyword">let</span> fruits = [<span
+                            class="string">"pomme"</span>, <span class="string">"banane"</span>];
+                        <span class="keyword">for</span> (<span class="keyword">let</span> fruit <span
+                            class="keyword">of</span> fruits) {
+                        console.log(fruit);
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">for...in</div>
+                    <div class="concept-description">Itérer sur les clés</div>
+                    <div class="code-example"><span class="keyword">let</span> obj = {a: <span class="number">1</span>,
+                        b: <span class="number">2</span>};
+                        <span class="keyword">for</span> (<span class="keyword">let</span> key <span
+                            class="keyword">in</span> obj) {
+                        console.log(key, obj[key]);
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">break / continue</div>
+                    <div class="concept-description">Contrôle de boucle</div>
+                    <div class="code-example"><span class="keyword">break</span>; <span class="comment">// Sort de la
+                            boucle</span>
+                        <span class="keyword">continue</span>; <span class="comment">// Passe à l'itération
+                            suivante</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Fonctions</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Déclaration classique</div>
+                    <div class="concept-description">Fonction nommée traditionnelle</div>
+                    <div class="code-example"><span class="keyword">function</span> <span
+                            class="function">saluer</span>(nom) {
+                        <span class="keyword">return</span> <span class="string">`Bonjour ${nom}`</span>;
+                        }
+                        <span class="function">saluer</span>(<span class="string">"Alice"</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Expression de fonction</div>
+                    <div class="concept-description">Fonction assignée à une variable</div>
+                    <div class="code-example"><span class="keyword">const</span> <span
+                            class="function">multiplier</span> = <span class="keyword">function</span>(a, b) {
+                        <span class="keyword">return</span> a * b;
+                        };
+                        <span class="function">multiplier</span>(<span class="number">5</span>, <span
+                            class="number">3</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Fonction flèche</div>
+                    <div class="concept-description">Syntaxe moderne et concise</div>
+                    <div class="code-example"><span class="keyword">const</span> <span class="function">ajouter</span> =
+                        (a, b) => a + b;
+
+                        <span class="keyword">const</span> <span class="function">carre</span> = x => x * x;
+
+                        <span class="keyword">const</span> <span class="function">afficher</span> = () => {
+                        console.log(<span class="string">"Hello"</span>);
+                        };
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Paramètres par défaut</div>
+                    <div class="concept-description">Valeurs par défaut des paramètres</div>
+                    <div class="code-example"><span class="keyword">function</span> <span
+                            class="function">saluer</span>(nom = <span class="string">"Invité"</span>) {
+                        <span class="keyword">return</span> <span class="string">`Bonjour ${nom}`</span>;
+                        }
+                        <span class="function">saluer</span>(); <span class="comment">// "Bonjour Invité"</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Rest parameters</div>
+                    <div class="concept-description">Nombre variable d'arguments</div>
+                    <div class="code-example"><span class="keyword">function</span> <span
+                            class="function">somme</span>(...nombres) {
+                        <span class="keyword">return</span> nombres.reduce((a,b) => a+b);
+                        }
+                        <span class="function">somme</span>(<span class="number">1</span>, <span
+                            class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>);
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Méthodes de Tableaux</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">push() / pop()</div>
+                    <div class="concept-description">Ajouter/retirer à la fin</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">1</span>,
+                        <span class="number">2</span>];
+                        arr.push(<span class="number">3</span>); <span class="comment">// [1, 2, 3]</span>
+                        arr.pop(); <span class="comment">// [1, 2]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">unshift() / shift()</div>
+                    <div class="concept-description">Ajouter/retirer au début</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">2</span>,
+                        <span class="number">3</span>];
+                        arr.unshift(<span class="number">1</span>); <span class="comment">// [1, 2, 3]</span>
+                        arr.shift(); <span class="comment">// [2, 3]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">map()</div>
+                    <div class="concept-description">Transformer chaque élément</div>
+                    <div class="code-example"><span class="keyword">let</span> nombres = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>];
+                        <span class="keyword">let</span> doubles = nombres.map(n => n * <span class="number">2</span>);
+                        <span class="comment">// [2, 4, 6]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">filter()</div>
+                    <div class="concept-description">Filtrer les éléments</div>
+                    <div class="code-example"><span class="keyword">let</span> nombres = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+                        <span class="keyword">let</span> pairs = nombres.filter(n => n % <span class="number">2</span>
+                        === <span class="number">0</span>);
+                        <span class="comment">// [2, 4]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">find()</div>
+                    <div class="concept-description">Trouver un élément</div>
+                    <div class="code-example"><span class="keyword">let</span> nombres = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>];
+                        <span class="keyword">let</span> trouve = nombres.find(n => n > <span class="number">1</span>);
+                        <span class="comment">// 2 (premier trouvé)</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">forEach()</div>
+                    <div class="concept-description">Itérer sur chaque élément</div>
+                    <div class="code-example"><span class="keyword">let</span> fruits = [<span
+                            class="string">"pomme"</span>, <span class="string">"banane"</span>];
+                        fruits.forEach(fruit => {
+                        console.log(fruit);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">reduce()</div>
+                    <div class="concept-description">Réduire à une seule valeur</div>
+                    <div class="code-example"><span class="keyword">let</span> nombres = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+                        <span class="keyword">let</span> somme = nombres.reduce((acc, n) => {
+                        <span class="keyword">return</span> acc + n;
+                        }, <span class="number">0</span>); <span class="comment">// 10</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">slice()</div>
+                    <div class="concept-description">Extraire une portion</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>,
+                        <span class="number">5</span>];
+                        arr.slice(<span class="number">1</span>, <span class="number">3</span>); <span
+                            class="comment">// [2, 3]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">splice()</div>
+                    <div class="concept-description">Modifier le tableau</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>];
+                        arr.splice(<span class="number">1</span>, <span class="number">2</span>, <span
+                            class="string">"a"</span>, <span class="string">"b"</span>);
+                        <span class="comment">// [1, "a", "b", 4]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">join()</div>
+                    <div class="concept-description">Convertir en chaîne</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="string">"a"</span>,
+                        <span class="string">"b"</span>, <span class="string">"c"</span>];
+                        arr.join(<span class="string">"-"</span>); <span class="comment">// "a-b-c"</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">includes()</div>
+                    <div class="concept-description">Vérifier la présence</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>];
+                        arr.includes(<span class="number">2</span>); <span class="comment">// true</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">sort()</div>
+                    <div class="concept-description">Trier le tableau</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">3</span>,
+                        <span class="number">1</span>, <span class="number">2</span>];
+                        arr.sort((a, b) => a - b);
+                        <span class="comment">// [1, 2, 3]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Méthodes de Chaînes</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">length</div>
+                    <div class="concept-description">Longueur de la chaîne</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span
+                            class="string">"Hello"</span>;
+                        texte.length; <span class="comment">// 5</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">toUpperCase() / toLowerCase()</div>
+                    <div class="concept-description">Changer la casse</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span
+                            class="string">"Hello"</span>;
+                        texte.toUpperCase(); <span class="comment">// "HELLO"</span>
+                        texte.toLowerCase(); <span class="comment">// "hello"</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">trim()</div>
+                    <div class="concept-description">Retirer les espaces</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">" Hello
+                            "</span>;
+                        texte.trim(); <span class="comment">// "Hello"</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">split()</div>
+                    <div class="concept-description">Diviser en tableau</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span
+                            class="string">"a,b,c"</span>;
+                        texte.split(<span class="string">","</span>); <span class="comment">// ["a", "b", "c"]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">substring() / slice()</div>
+                    <div class="concept-description">Extraire une portion</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">"Hello
+                            World"</span>;
+                        texte.substring(<span class="number">0</span>, <span class="number">5</span>); <span
+                            class="comment">// "Hello"</span>
+                        texte.slice(<span class="number">6</span>); <span class="comment">// "World"</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">indexOf() / lastIndexOf()</div>
+                    <div class="concept-description">Trouver la position</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">"Hello
+                            World"</span>;
+                        texte.indexOf(<span class="string">"o"</span>); <span class="comment">// 4</span>
+                        texte.lastIndexOf(<span class="string">"o"</span>); <span class="comment">// 7</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">replace()</div>
+                    <div class="concept-description">Remplacer du texte</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">"Hello
+                            World"</span>;
+                        texte.replace(<span class="string">"World"</span>, <span class="string">"JS"</span>);
+                        <span class="comment">// "Hello JS"</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">includes()</div>
+                    <div class="concept-description">Vérifier la présence</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">"Hello
+                            World"</span>;
+                        texte.includes(<span class="string">"World"</span>); <span class="comment">// true</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌐 Manipulation du DOM - Sélection</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">getElementById()</div>
+                    <div class="concept-description">Sélectionner par ID</div>
+                    <div class="code-example"><span class="keyword">let</span> element = document.getElementById(<span
+                            class="string">"monId"</span>);</div>
+                    <span class="tag-label">IMPORTANT</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">querySelector()</div>
+                    <div class="concept-description">Sélectionner avec sélecteur CSS (premier)</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">".maClasse"</span>);
+                        <span class="keyword">let</span> p = document.querySelector(<span class="string">"p"</span>);
+                        <span class="keyword">let</span> elem = document.querySelector(<span
+                            class="string">"#monId"</span>);
+                    </div>
+                    <span class="tag-label">RECOMMANDÉ</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">querySelectorAll()</div>
+                    <div class="concept-description">Sélectionner tous les éléments</div>
+                    <div class="code-example"><span class="keyword">let</span> divs = document.querySelectorAll(<span
+                            class="string">".maClasse"</span>);
+                        <span class="comment">// Retourne une NodeList</span>
+                        divs.forEach(div => console.log(div));
+                    </div>
+                    <span class="tag-label">RECOMMANDÉ</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">getElementsByClassName()</div>
+                    <div class="concept-description">Sélectionner par classe</div>
+                    <div class="code-example"><span class="keyword">let</span> elements =
+                        document.getElementsByClassName(<span class="string">"maClasse"</span>);
+                        <span class="comment">// Collection HTML live</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">getElementsByTagName()</div>
+                    <div class="concept-description">Sélectionner par balise</div>
+                    <div class="code-example"><span class="keyword">let</span> paragraphes =
+                        document.getElementsByTagName(<span class="string">"p"</span>);</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✏️ Manipulation du DOM - Modification</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">innerHTML</div>
+                    <div class="concept-description">Modifier le contenu HTML</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.innerHTML = <span class="string">"&lt;p&gt;Nouveau contenu&lt;/p&gt;"</span>;</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">textContent</div>
+                    <div class="concept-description">Modifier le texte seulement</div>
+                    <div class="code-example"><span class="keyword">let</span> p = document.querySelector(<span
+                            class="string">"p"</span>);
+                        p.textContent = <span class="string">"Nouveau texte"</span>;</div>
+                    <span class="tag-label">SÉCURISÉ</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">innerText</div>
+                    <div class="concept-description">Texte visible (rendu)</div>
+                    <div class="code-example"><span class="keyword">let</span> span = document.querySelector(<span
+                            class="string">"span"</span>);
+                        span.innerText = <span class="string">"Texte affiché"</span>;</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">setAttribute()</div>
+                    <div class="concept-description">Définir un attribut</div>
+                    <div class="code-example"><span class="keyword">let</span> img = document.querySelector(<span
+                            class="string">"img"</span>);
+                        img.setAttribute(<span class="string">"src"</span>, <span class="string">"image.jpg"</span>);
+                        img.setAttribute(<span class="string">"alt"</span>, <span class="string">"Description"</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">getAttribute()</div>
+                    <div class="concept-description">Obtenir un attribut</div>
+                    <div class="code-example"><span class="keyword">let</span> lien = document.querySelector(<span
+                            class="string">"a"</span>);
+                        <span class="keyword">let</span> url = lien.getAttribute(<span class="string">"href"</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">removeAttribute()</div>
+                    <div class="concept-description">Supprimer un attribut</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.removeAttribute(<span class="string">"disabled"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">style</div>
+                    <div class="concept-description">Modifier le CSS inline</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.style.color = <span class="string">"red"</span>;
+                        div.style.backgroundColor = <span class="string">"blue"</span>;
+                        div.style.fontSize = <span class="string">"20px"</span>;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎨 Manipulation des Classes CSS</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">classList.add()</div>
+                    <div class="concept-description">Ajouter une classe</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.classList.add(<span class="string">"active"</span>);
+                        div.classList.add(<span class="string">"highlight"</span>, <span
+                            class="string">"special"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">classList.remove()</div>
+                    <div class="concept-description">Retirer une classe</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.classList.remove(<span class="string">"active"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">classList.toggle()</div>
+                    <div class="concept-description">Basculer une classe</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.classList.toggle(<span class="string">"visible"</span>);
+                        <span class="comment">// Ajoute si absente, retire si présente</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">classList.contains()</div>
+                    <div class="concept-description">Vérifier une classe</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        <span class="keyword">if</span> (div.classList.contains(<span class="string">"active"</span>)) {
+                        console.log(<span class="string">"Actif!"</span>);
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>➕ Création et Suppression d'Éléments</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">createElement()</div>
+                    <div class="concept-description">Créer un élément</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.createElement(<span
+                            class="string">"div"</span>);
+                        <span class="keyword">let</span> p = document.createElement(<span class="string">"p"</span>);
+                        p.textContent = <span class="string">"Nouveau paragraphe"</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">appendChild()</div>
+                    <div class="concept-description">Ajouter un enfant à la fin</div>
+                    <div class="code-example"><span class="keyword">let</span> parent = document.querySelector(<span
+                            class="string">".parent"</span>);
+                        <span class="keyword">let</span> enfant = document.createElement(<span
+                            class="string">"div"</span>);
+                        parent.appendChild(enfant);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">append()</div>
+                    <div class="concept-description">Ajouter plusieurs éléments/texte</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        div.append(<span class="string">"Texte"</span>, element1, element2);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">prepend()</div>
+                    <div class="concept-description">Ajouter au début</div>
+                    <div class="code-example"><span class="keyword">let</span> div = document.querySelector(<span
+                            class="string">"div"</span>);
+                        <span class="keyword">let</span> nouveau = document.createElement(<span
+                            class="string">"p"</span>);
+                        div.prepend(nouveau);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">insertBefore()</div>
+                    <div class="concept-description">Insérer avant un élément</div>
+                    <div class="code-example"><span class="keyword">let</span> parent = document.querySelector(<span
+                            class="string">".parent"</span>);
+                        <span class="keyword">let</span> nouveau = document.createElement(<span
+                            class="string">"div"</span>);
+                        <span class="keyword">let</span> reference = document.querySelector(<span
+                            class="string">".ref"</span>);
+                        parent.insertBefore(nouveau, reference);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">removeChild()</div>
+                    <div class="concept-description">Retirer un enfant</div>
+                    <div class="code-example"><span class="keyword">let</span> parent = document.querySelector(<span
+                            class="string">".parent"</span>);
+                        <span class="keyword">let</span> enfant = document.querySelector(<span
+                            class="string">".enfant"</span>);
+                        parent.removeChild(enfant);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">remove()</div>
+                    <div class="concept-description">Supprimer l'élément lui-même</div>
+                    <div class="code-example"><span class="keyword">let</span> element = document.querySelector(<span
+                            class="string">".aSupprimer"</span>);
+                        element.remove();</div>
+                    <span class="tag-label">MODERNE</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">cloneNode()</div>
+                    <div class="concept-description">Cloner un élément</div>
+                    <div class="code-example"><span class="keyword">let</span> original = document.querySelector(<span
+                            class="string">".original"</span>);
+                        <span class="keyword">let</span> clone = original.cloneNode(<span class="keyword">true</span>);
+                        <span class="comment">// true = clone profond (avec enfants)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🖱️ Événements</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">addEventListener()</div>
+                    <div class="concept-description">Écouter un événement</div>
+                    <div class="code-example"><span class="keyword">let</span> bouton = document.querySelector(<span
+                            class="string">"button"</span>);
+                        bouton.addEventListener(<span class="string">"click"</span>, <span
+                            class="keyword">function</span>() {
+                        console.log(<span class="string">"Cliqué!"</span>);
+                        });</div>
+                    <span class="tag-label">RECOMMANDÉ</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">click</div>
+                    <div class="concept-description">Événement de clic</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"click"</span>, (e) => {
+                        console.log(<span class="string">"Clic détecté"</span>);
+                        console.log(e.target); <span class="comment">// Élément cliqué</span>
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">dblclick</div>
+                    <div class="concept-description">Double-clic</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"dblclick"</span>, () => {
+                        console.log(<span class="string">"Double-clic"</span>);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">mouseover / mouseout</div>
+                    <div class="concept-description">Survol de la souris</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"mouseover"</span>, () => {
+                        console.log(<span class="string">"Souris entrée"</span>);
+                        });
+                        element.addEventListener(<span class="string">"mouseout"</span>, () => {
+                        console.log(<span class="string">"Souris sortie"</span>);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">mouseenter / mouseleave</div>
+                    <div class="concept-description">Entrée/sortie (sans propagation)</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"mouseenter"</span>, () => {
+                        console.log(<span class="string">"Entré"</span>);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">keydown / keyup</div>
+                    <div class="concept-description">Événements clavier</div>
+                    <div class="code-example">document.addEventListener(<span class="string">"keydown"</span>, (e) => {
+                        console.log(<span class="string">"Touche:"</span>, e.key);
+                        <span class="keyword">if</span> (e.key === <span class="string">"Enter"</span>) {
+                        console.log(<span class="string">"Entrée pressée"</span>);
+                        }
+                        });
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">input</div>
+                    <div class="concept-description">Changement de valeur</div>
+                    <div class="code-example"><span class="keyword">let</span> input = document.querySelector(<span
+                            class="string">"input"</span>);
+                        input.addEventListener(<span class="string">"input"</span>, (e) => {
+                        console.log(e.target.value);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">change</div>
+                    <div class="concept-description">Valeur confirmée</div>
+                    <div class="code-example"><span class="keyword">let</span> select = document.querySelector(<span
+                            class="string">"select"</span>);
+                        select.addEventListener(<span class="string">"change"</span>, (e) => {
+                        console.log(<span class="string">"Nouveau:"</span>, e.target.value);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">submit</div>
+                    <div class="concept-description">Soumission de formulaire</div>
+                    <div class="code-example"><span class="keyword">let</span> form = document.querySelector(<span
+                            class="string">"form"</span>);
+                        form.addEventListener(<span class="string">"submit"</span>, (e) => {
+                        e.preventDefault(); <span class="comment">// Empêcher rechargement</span>
+                        console.log(<span class="string">"Formulaire soumis"</span>);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">load</div>
+                    <div class="concept-description">Chargement complet</div>
+                    <div class="code-example">window.addEventListener(<span class="string">"load"</span>, () => {
+                        console.log(<span class="string">"index chargée"</span>);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">DOMContentLoaded</div>
+                    <div class="concept-description">DOM prêt (sans images)</div>
+                    <div class="code-example">document.addEventListener(<span class="string">"DOMContentLoaded"</span>,
+                        () => {
+                        console.log(<span class="string">"DOM prêt"</span>);
+                        });</div>
+                    <span class="tag-label">IMPORTANT</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">removeEventListener()</div>
+                    <div class="concept-description">Retirer un événement</div>
+                    <div class="code-example"><span class="keyword">function</span> <span
+                            class="function">handleClick</span>() {
+                        console.log(<span class="string">"Clic"</span>);
+                        }
+                        element.addEventListener(<span class="string">"click"</span>, handleClick);
+                        element.removeEventListener(<span class="string">"click"</span>, handleClick);</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Objet Event</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">event.target</div>
+                    <div class="concept-description">Élément qui a déclenché l'événement</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"click"</span>, (e) => {
+                        console.log(e.target); <span class="comment">// Élément cliqué</span>
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">event.currentTarget</div>
+                    <div class="concept-description">Élément avec le listener</div>
+                    <div class="code-example">element.addEventListener(<span class="string">"click"</span>, (e) => {
+                        console.log(e.currentTarget);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">event.preventDefault()</div>
+                    <div class="concept-description">Empêcher l'action par défaut</div>
+                    <div class="code-example">lien.addEventListener(<span class="string">"click"</span>, (e) => {
+                        e.preventDefault(); <span class="comment">// Ne suit pas le lien</span>
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">event.stopPropagation()</div>
+                    <div class="concept-description">Arrêter la propagation</div>
+                    <div class="code-example">enfant.addEventListener(<span class="string">"click"</span>, (e) => {
+                        e.stopPropagation();
+                        <span class="comment">// N'atteint pas le parent</span>
+                        });
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔍 Parcourir le DOM</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">parentElement</div>
+                    <div class="concept-description">Élément parent</div>
+                    <div class="code-example"><span class="keyword">let</span> enfant = document.querySelector(<span
+                            class="string">".enfant"</span>);
+                        <span class="keyword">let</span> parent = enfant.parentElement;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">children</div>
+                    <div class="concept-description">Enfants directs (éléments)</div>
+                    <div class="code-example"><span class="keyword">let</span> parent = document.querySelector(<span
+                            class="string">".parent"</span>);
+                        <span class="keyword">let</span> enfants = parent.children;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">childNodes</div>
+                    <div class="concept-description">Tous les nœuds enfants</div>
+                    <div class="code-example"><span class="keyword">let</span> noeuds = element.childNodes;
+                        <span class="comment">// Inclut texte, commentaires, etc.</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">firstElementChild / lastElementChild</div>
+                    <div class="concept-description">Premier/dernier enfant</div>
+                    <div class="code-example"><span class="keyword">let</span> premier = parent.firstElementChild;
+                        <span class="keyword">let</span> dernier = parent.lastElementChild;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">nextElementSibling / previousElementSibling</div>
+                    <div class="concept-description">Frère suivant/précédent</div>
+                    <div class="code-example"><span class="keyword">let</span> suivant = element.nextElementSibling;
+                        <span class="keyword">let</span> precedent = element.previousElementSibling;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">closest()</div>
+                    <div class="concept-description">Ancêtre le plus proche</div>
+                    <div class="code-example"><span class="keyword">let</span> element = document.querySelector(<span
+                            class="string">".item"</span>);
+                        <span class="keyword">let</span> container = element.closest(<span
+                            class="string">".container"</span>);
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⏱️ Timers et Asynchrone</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">setTimeout()</div>
+                    <div class="concept-description">Exécuter après un délai</div>
+                    <div class="code-example">setTimeout(() => {
+                        console.log(<span class="string">"Après 2 secondes"</span>);
+                        }, <span class="number">2000</span>); <span class="comment">// ms</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">setInterval()</div>
+                    <div class="concept-description">Exécuter répétitivement</div>
+                    <div class="code-example"><span class="keyword">let</span> compteur = <span class="number">0</span>;
+                        <span class="keyword">let</span> intervalle = setInterval(() => {
+                        compteur++;
+                        console.log(compteur);
+                        }, <span class="number">1000</span>);
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">clearTimeout() / clearInterval()</div>
+                    <div class="concept-description">Annuler un timer</div>
+                    <div class="code-example"><span class="keyword">let</span> timer = setTimeout(() => {}, <span
+                            class="number">1000</span>);
+                        clearTimeout(timer);
+
+                        clearInterval(intervalle);</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📦 Stockage Local</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">localStorage.setItem()</div>
+                    <div class="concept-description">Sauvegarder une donnée</div>
+                    <div class="code-example">localStorage.setItem(<span class="string">"nom"</span>, <span
+                            class="string">"Alice"</span>);
+                        localStorage.setItem(<span class="string">"age"</span>, <span class="string">"25"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">localStorage.getItem()</div>
+                    <div class="concept-description">Récupérer une donnée</div>
+                    <div class="code-example"><span class="keyword">let</span> nom = localStorage.getItem(<span
+                            class="string">"nom"</span>);
+                        console.log(nom); <span class="comment">// "Alice"</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">localStorage.removeItem()</div>
+                    <div class="concept-description">Supprimer une donnée</div>
+                    <div class="code-example">localStorage.removeItem(<span class="string">"nom"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">localStorage.clear()</div>
+                    <div class="concept-description">Tout supprimer</div>
+                    <div class="code-example">localStorage.clear();
+                        <span class="comment">// Vide tout le stockage</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">JSON avec localStorage</div>
+                    <div class="concept-description">Stocker des objets</div>
+                    <div class="code-example"><span class="keyword">let</span> user = {nom: <span
+                            class="string">"Alice"</span>, age: <span class="number">25</span>};
+                        localStorage.setItem(<span class="string">"user"</span>, JSON.stringify(user));
+
+                        <span class="keyword">let</span> userData = JSON.parse(localStorage.getItem(<span
+                            class="string">"user"</span>));
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌍 Console et Débogage</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">console.log()</div>
+                    <div class="concept-description">Afficher dans la console</div>
+                    <div class="code-example">console.log(<span class="string">"Message"</span>);
+                        console.log(<span class="string">"Valeur:"</span>, variable);
+                        console.log({nom, age}); <span class="comment">// Objet</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">console.error()</div>
+                    <div class="concept-description">Afficher une erreur</div>
+                    <div class="code-example">console.error(<span class="string">"Erreur détectée!"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">console.warn()</div>
+                    <div class="concept-description">Afficher un avertissement</div>
+                    <div class="code-example">console.warn(<span class="string">"Attention!"</span>);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">console.table()</div>
+                    <div class="concept-description">Afficher en tableau</div>
+                    <div class="code-example"><span class="keyword">let</span> users = [{nom: <span
+                            class="string">"Alice"</span>}, {nom: <span class="string">"Bob"</span>}];
+                        console.table(users);</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">console.clear()</div>
+                    <div class="concept-description">Effacer la console</div>
+                    <div class="code-example">console.clear();</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔄 Déstructuration et Spread</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Déstructuration de tableau</div>
+                    <div class="concept-description">Extraire les valeurs</div>
+                    <div class="code-example"><span class="keyword">let</span> arr = [<span class="number">1</span>,
+                        <span class="number">2</span>, <span class="number">3</span>];
+                        <span class="keyword">let</span> [a, b, c] = arr;
+                        console.log(a); <span class="comment">// 1</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Déstructuration d'objet</div>
+                    <div class="concept-description">Extraire les propriétés</div>
+                    <div class="code-example"><span class="keyword">let</span> user = {nom: <span
+                            class="string">"Alice"</span>, age: <span class="number">25</span>};
+                        <span class="keyword">let</span> {nom, age} = user;
+                        console.log(nom); <span class="comment">// "Alice"</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Spread operator (...)</div>
+                    <div class="concept-description">Étaler les éléments</div>
+                    <div class="code-example"><span class="keyword">let</span> arr1 = [<span class="number">1</span>,
+                        <span class="number">2</span>];
+                        <span class="keyword">let</span> arr2 = [<span class="number">3</span>, <span
+                            class="number">4</span>];
+                        <span class="keyword">let</span> combine = [...arr1, ...arr2];
+                        <span class="comment">// [1, 2, 3, 4]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Copie d'objet</div>
+                    <div class="concept-description">Créer une copie</div>
+                    <div class="code-example"><span class="keyword">let</span> original = {a: <span
+                            class="number">1</span>, b: <span class="number">2</span>};
+                        <span class="keyword">let</span> copie = {...original};
+                        <span class="keyword">let</span> modifie = {...original, c: <span class="number">3</span>};
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎁 Template Literals</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Chaînes template</div>
+                    <div class="concept-description">Interpolation de variables</div>
+                    <div class="code-example"><span class="keyword">let</span> nom = <span
+                            class="string">"Alice"</span>;
+                        <span class="keyword">let</span> age = <span class="number">25</span>;
+                        <span class="keyword">let</span> message = <span class="string">`Bonjour ${nom}, vous avez
+                            ${age} ans`</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Multi-lignes</div>
+                    <div class="concept-description">Texte sur plusieurs lignes</div>
+                    <div class="code-example"><span class="keyword">let</span> texte = <span class="string">`Ligne 1
+                            Ligne 2
+                            Ligne 3`</span>;</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Expressions</div>
+                    <div class="concept-description">Calculs dans les templates</div>
+                    <div class="code-example"><span class="keyword">let</span> prix = <span class="number">100</span>;
+                        <span class="keyword">let</span> message = <span class="string">`Total: ${prix * 1.2}€`</span>;
+                        <span class="comment">// "Total: 120€"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌟 Concepts Avancés</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">try...catch</div>
+                    <div class="concept-description">Gestion des erreurs</div>
+                    <div class="code-example"><span class="keyword">try</span> {
+                        <span class="comment">// Code qui peut échouer</span>
+                        JSON.parse(<span class="string">"texte invalide"</span>);
+                        } <span class="keyword">catch</span> (erreur) {
+                        console.error(<span class="string">"Erreur:"</span>, erreur);
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">throw</div>
+                    <div class="concept-description">Lancer une erreur</div>
+                    <div class="code-example"><span class="keyword">function</span> <span
+                            class="function">diviser</span>(a, b) {
+                        <span class="keyword">if</span> (b === <span class="number">0</span>) {
+                        <span class="keyword">throw new</span> Error(<span class="string">"Division par zéro"</span>);
+                        }
+                        <span class="keyword">return</span> a / b;
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Promesses (Promise)</div>
+                    <div class="concept-description">Opérations asynchrones</div>
+                    <div class="code-example"><span class="keyword">let</span> promesse = <span
+                            class="keyword">new</span> Promise((resolve, reject) => {
+                        setTimeout(() => {
+                        resolve(<span class="string">"Succès!"</span>);
+                        }, <span class="number">1000</span>);
+                        });
+
+                        promesse.then(resultat => {
+                        console.log(resultat);
+                        });</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">async / await</div>
+                    <div class="concept-description">Syntaxe asynchrone moderne</div>
+                    <div class="code-example"><span class="keyword">async function</span> <span
+                            class="function">charger</span>() {
+                        <span class="keyword">try</span> {
+                        <span class="keyword">let</span> data = <span class="keyword">await</span> fetch(<span
+                            class="string">"api.com"</span>);
+                        <span class="keyword">let</span> json = <span class="keyword">await</span> data.json();
+                        console.log(json);
+                        } <span class="keyword">catch</span> (erreur) {
+                        console.error(erreur);
+                        }
+                        }
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">fetch()</div>
+                    <div class="concept-description">Requêtes HTTP</div>
+                    <div class="code-example">fetch(<span class="string">"https://api.example.com/data"</span>)
+                        .then(response => response.json())
+                        .then(data => console.log(data))
+                        .catch(error => console.error(error));</div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Classes</div>
+                    <div class="concept-description">Programmation orientée objet</div>
+                    <div class="code-example"><span class="keyword">class</span> Personne {
+                        <span class="function">constructor</span>(nom, age) {
+                        <span class="keyword">this</span>.nom = nom;
+                        <span class="keyword">this</span>.age = age;
+                        }
+
+                        <span class="function">saluer</span>() {
+                        console.log(<span class="string">`Bonjour, je suis ${<span
+                                class="keyword">this</span>.nom}`</span>);
+                        }
+                        }
+
+                        <span class="keyword">let</span> alice = <span class="keyword">new</span> Personne(<span
+                            class="string">"Alice"</span>, <span class="number">25</span>);
+                        alice.saluer();
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📋 Méthodes Utiles d'Objets</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Object.keys()</div>
+                    <div class="concept-description">Tableau des clés</div>
+                    <div class="code-example"><span class="keyword">let</span> obj = {a: <span class="number">1</span>,
+                        b: <span class="number">2</span>, c: <span class="number">3</span>};
+                        Object.keys(obj); <span class="comment">// ["a", "b", "c"]</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Object.values()</div>
+                    <div class="concept-description">Tableau des valeurs</div>
+                    <div class="code-example"><span class="keyword">let</span> obj = {a: <span class="number">1</span>,
+                        b: <span class="number">2</span>, c: <span class="number">3</span>};
+                        Object.values(obj); <span class="comment">// [1, 2, 3]</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Object.entries()</div>
+                    <div class="concept-description">Tableau de paires [clé, valeur]</div>
+                    <div class="code-example"><span class="keyword">let</span> obj = {a: <span class="number">1</span>,
+                        b: <span class="number">2</span>};
+                        Object.entries(obj);
+                        <span class="comment">// [["a", 1], ["b", 2]]</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Object.assign()</div>
+                    <div class="concept-description">Fusionner des objets</div>
+                    <div class="code-example"><span class="keyword">let</span> obj1 = {a: <span
+                            class="number">1</span>};
+                        <span class="keyword">let</span> obj2 = {b: <span class="number">2</span>};
+                        <span class="keyword">let</span> fusion = Object.assign({}, obj1, obj2);
+                        <span class="comment">// {a: 1, b: 2}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔢 Méthodes Math</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Math.round()</div>
+                    <div class="concept-description">Arrondir</div>
+                    <div class="code-example">Math.round(<span class="number">4.7</span>); <span class="comment">//
+                            5</span>
+                        Math.round(<span class="number">4.3</span>); <span class="comment">// 4</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Math.floor() / Math.ceil()</div>
+                    <div class="concept-description">Arrondir bas/haut</div>
+                    <div class="code-example">Math.floor(<span class="number">4.9</span>); <span class="comment">//
+                            4</span>
+                        Math.ceil(<span class="number">4.1</span>); <span class="comment">// 5</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Math.random()</div>
+                    <div class="concept-description">Nombre aléatoire</div>
+                    <div class="code-example">Math.random(); <span class="comment">// 0 à 1</span>
+                        Math.floor(Math.random() * <span class="number">10</span>); <span class="comment">// 0 à
+                            9</span>
+                        Math.floor(Math.random() * <span class="number">100</span>) + <span class="number">1</span>;
+                        <span class="comment">// 1 à 100</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Math.max() / Math.min()</div>
+                    <div class="concept-description">Maximum / Minimum</div>
+                    <div class="code-example">Math.max(<span class="number">5</span>, <span class="number">10</span>,
+                        <span class="number">3</span>); <span class="comment">// 10</span>
+                        Math.min(<span class="number">5</span>, <span class="number">10</span>, <span
+                            class="number">3</span>); <span class="comment">// 3</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Math.abs()</div>
+                    <div class="concept-description">Valeur absolue</div>
+                    <div class="code-example">Math.abs(<span class="number">-5</span>); <span class="comment">//
+                            5</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Math.pow() / Math.sqrt()</div>
+                    <div class="concept-description">Puissance / Racine carrée</div>
+                    <div class="code-example">Math.pow(<span class="number">2</span>, <span class="number">3</span>);
+                        <span class="comment">// 8 (2³)</span>
+                        Math.sqrt(<span class="number">16</span>); <span class="comment">// 4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📅 Date et Heure</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">new Date()</div>
+                    <div class="concept-description">Créer une date</div>
+                    <div class="code-example"><span class="keyword">let</span> maintenant = <span
+                            class="keyword">new</span> Date();
+                        <span class="keyword">let</span> date = <span class="keyword">new</span> Date(<span
+                            class="string">"2024-01-25"</span>);
+                        <span class="keyword">let</span> custom = <span class="keyword">new</span> Date(<span
+                            class="number">2024</span>, <span class="number">0</span>, <span class="number">25</span>);
+                        <span class="comment">// mois 0-11</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Méthodes get</div>
+                    <div class="concept-description">Obtenir les composants</div>
+                    <div class="code-example"><span class="keyword">let</span> date = <span class="keyword">new</span>
+                        Date();
+                        date.getFullYear(); <span class="comment">// 2024</span>
+                        date.getMonth(); <span class="comment">// 0-11</span>
+                        date.getDate(); <span class="comment">// 1-31</span>
+                        date.getDay(); <span class="comment">// 0-6 (dimanche=0)</span>
+                        date.getHours(); <span class="comment">// 0-23</span>
+                        date.getMinutes(); <span class="comment">// 0-59</span></div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">toLocaleDateString()</div>
+                    <div class="concept-description">Formater la date</div>
+                    <div class="code-example"><span class="keyword">let</span> date = <span class="keyword">new</span>
+                        Date();
+                        date.toLocaleDateString(<span class="string">"fr-FR"</span>);
+                        <span class="comment">// "25/01/2024"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 Bonnes Pratiques</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="concept-name">Mode strict</div>
+                    <div class="concept-description">Activer le mode strict</div>
+                    <div class="code-example"><span class="string">"use strict"</span>;
+                        <span class="comment">// En haut du fichier ou fonction
+                            // Détecte plus d'erreurs</span>
+                    </div>
+                    <span class="tag-label">RECOMMANDÉ</span>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Nommage</div>
+                    <div class="concept-description">Conventions de nommage</div>
+                    <div class="code-example"><span class="comment">// camelCase pour variables et fonctions</span>
+                        <span class="keyword">let</span> monNom = <span class="string">"Alice"</span>;
+                        <span class="keyword">function</span> <span class="function">calculerTotal</span>() {}
+
+                        <span class="comment">// PascalCase pour classes</span>
+                        <span class="keyword">class</span> MaClasse {}
+
+                        <span class="comment">// MAJUSCULES pour constantes</span>
+                        <span class="keyword">const</span> API_URL = <span class="string">"..."</span>;
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">Commentaires</div>
+                    <div class="concept-description">Documenter le code</div>
+                    <div class="code-example"><span class="comment">// Commentaire sur une ligne</span>
+
+                        <span class="comment">/*
+                            Commentaire
+                            sur plusieurs
+                            lignes
+                            */</span>
+                    </div>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-name">=== vs ==</div>
+                    <div class="concept-description">Toujours utiliser ===</div>
+                    <div class="code-example"><span class="comment">// Mauvais</span>
+                        <span class="keyword">if</span> (x == <span class="number">5</span>) {}
+
+                        <span class="comment">// Bon (vérifie type ET valeur)</span>
+                        <span class="keyword">if</span> (x === <span class="number">5</span>) {}
+                    </div>
+                    <span class="tag-label">IMPORTANT</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
